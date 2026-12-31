@@ -1,20 +1,19 @@
 {
   "name": "kawkap-karakep",
   "private": true,
-  "version": "1.1.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "كوكب كراكيب — منصة عربية RTL لبيع الكراكيب بإشراف المالك وإسنادها لتجار موثوقين",
+  "description": "ودجتس كوكب — موقع تحميل تطبيق أندرويد عربي مجاني لصناعة ودجت الشاشة الرئيسية بتخصيص كامل",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
+    "build:apk": "bash android/build-apk.sh android/dist",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint ."
   },
   "dependencies": {
-    "lucide-react": "^1.49.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "react-router-dom": "^7.18.4"
+    "react-dom": "^19.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

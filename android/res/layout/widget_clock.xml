@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:contentDescription="@null" />
+
+    <LinearLayout
+        android:id="@+id/widget_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/widget_pad">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+            <TextClock
+                android:id="@+id/font_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif"
+                android:textStyle="bold"
+                android:textSize="42sp"
+                android:textColor="#FFFFFF"
+                android:format24Hour="HH:mm"
+                android:format12Hour="h:mm"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+            <TextClock
+                android:id="@+id/font_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif-light"
+                android:textSize="42sp"
+                android:textColor="#FFFFFF"
+                android:format24Hour="HH:mm"
+                android:format12Hour="h:mm"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:visibility="gone" />
+            <TextClock
+                android:id="@+id/font_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif-medium"
+                android:textSize="42sp"
+                android:textColor="#FFFFFF"
+                android:format24Hour="HH:mm"
+                android:format12Hour="h:mm"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:visibility="gone" />
+            <TextClock
+                android:id="@+id/font_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif-condensed"
+                android:textStyle="bold"
+                android:textSize="42sp"
+                android:textColor="#FFFFFF"
+                android:format24Hour="HH:mm"
+                android:format12Hour="h:mm"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:visibility="gone" />
+            <TextClock
+                android:id="@+id/font_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif-thin"
+                android:textSize="42sp"
+                android:textColor="#FFFFFF"
+                android:format24Hour="HH:mm"
+                android:format12Hour="h:mm"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:visibility="gone" />
+            <TextClock
+                android:id="@+id/font_5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="serif"
+                android:textStyle="bold"
+                android:textSize="42sp"
+                android:textColor="#FFFFFF"
+                android:format24Hour="HH:mm"
+                android:format12Hour="h:mm"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:visibility="gone" />
+            <TextClock
+                android:id="@+id/font_6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:textSize="42sp"
+                android:textColor="#FFFFFF"
+                android:format24Hour="HH:mm"
+                android:format12Hour="h:mm"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <TextClock
+            android:id="@+id/clock_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="sans-serif-medium"
+            android:textSize="13sp"
+            android:textColor="#D9FFFFFF"
+            android:shadowColor="#66000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:format24Hour="EEEE, d MMMM"
+            android:format12Hour="EEEE, d MMMM"
+            android:text="الأحد ٣١ ديسمبر" />
+
+        <TextView
+            android:id="@+id/clock_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="sans-serif"
+            android:textSize="11sp"
+            android:textColor="#B3FFFFFF"
+            android:shadowColor="#66000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:visibility="gone"
+            android:text="" />
+    </LinearLayout>
+</FrameLayout>
