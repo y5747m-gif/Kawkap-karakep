@@ -1,17 +1,16 @@
 {
   "id": "/",
-  "name": "كوكب كراكيب — بيع بإشراف موثوق",
-  "short_name": "كوكب كراكيب",
-  "description": "صوّر كراكيبك واختار نوعها وابعت طلب واتساب جاهز للمالك بخطوات بسيطة ومصوّرة.",
+  "name": "ودجتس كوكب — صانع الودجت العربي المجاني",
+  "short_name": "ودجتس كوكب",
+  "description": "موقع تحميل تطبيق ودجتس كوكب: صناعة ودجت أندرويد بتخصيص كامل — مجاني بلا إعلانات.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "window-controls-overlay"],
-  "background_color": "#f5fbf8",
+  "background_color": "#0b1512",
   "theme_color": "#087f5b",
   "lang": "ar",
   "dir": "rtl",
-  "categories": ["business", "shopping", "lifestyle"],
+  "categories": ["utilities", "personalization"],
   "icons": [
     { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -21,21 +20,15 @@
   ],
   "shortcuts": [
     {
-      "name": "أرسل طلب بيع",
-      "short_name": "بيع",
-      "url": "/sell",
+      "name": "تحميل التطبيق",
+      "short_name": "تحميل",
+      "url": "/downloads/KawkapWidgets-v1.0.0.apk",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "دليل التجار",
-      "short_name": "التجار",
-      "url": "/traders",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "طلباتي",
-      "short_name": "الطلبات",
-      "url": "/orders",
+      "name": "جرّب الاستوديو",
+      "short_name": "الاستوديو",
+      "url": "/#demo",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

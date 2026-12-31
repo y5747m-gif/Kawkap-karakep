@@ -1,12 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /owner-login
-Disallow: /admin
-Disallow: /profile
-Disallow: /notifications
-Disallow: /trader
-Disallow: /trader-login
-Disallow: /chat
-Disallow: /request/
+Disallow: /downloads/
 
 Sitemap: https://kawkap-karakep.vercel.app/sitemap.xml

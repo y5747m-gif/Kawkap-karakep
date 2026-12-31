@@ -1,10 +1,10 @@
-/* كوكب كراكيب — Service Worker
+/* ودجتس كوكب — Service Worker
    - تثبيت متسامح: فشل ملف واحد لا يمنع التثبيت.
    - الصفحات: شبكة أولًا مع بديل من الكاش عند انقطاع الاتصال.
    - أصول /assets/ المُجزَّأة: كاش أولًا مع تحديث خلفي (أسماء الملفات تتغير مع كل بناء).
-   - الصور والخطوط الخارجية (Unsplash / Google Fonts): شبكة أولًا ثم كاث عند النجاح.
-   - لا يعترض غير GET ولا البروتوكولات غير http(s). */
-const VERSION = 'kawkap-v3';
+   - الخطوط الخارجية (Google Fonts): شبكة أولًا ثم كاش عند النجاح.
+   - لا يعترض غير GET ولا البروتوكولات غير http(s)، ولا ملفات التحميل. */
+const VERSION = 'kawkap-widgets-v1';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -38,8 +38,10 @@ self.addEventListener('activate', (event) => {
 const isCacheableOrigin = (url) =>
   url.origin === self.location.origin ||
   url.origin === 'https://fonts.googleapis.com' ||
-  url.origin === 'https://fonts.gstatic.com' ||
-  url.origin === 'https://images.unsplash.com';
+  url.origin === 'https://fonts.gstatic.com';
+
+/* ملفات التحميل والخريطة: تُترك للشبكة دائمًا */
+const isDownloadable = (url) => url.pathname.startsWith('/downloads/');
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
@@ -74,6 +76,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (isDownloadable(url)) return;
   if (!isCacheableOrigin(url)) return;
 
   event.respondWith(

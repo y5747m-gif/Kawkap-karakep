@@ -1,36 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">شعار كوكب كراكيب</title>
-  <desc id="desc">صندوق يدور حوله مسار ذهبي وأسهم إعادة استخدام خضراء على هيئة كوكب</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ودجتس كوكب">
   <defs>
-    <linearGradient id="green" x1="94" y1="82" x2="402" y2="424" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#35d39a"/><stop offset="1" stop-color="#087f5b"/>
-    </linearGradient>
-    <linearGradient id="deep" x1="139" y1="109" x2="374" y2="418" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#15936b"/><stop offset="1" stop-color="#075942"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="58" y1="338" x2="456" y2="188" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ee9f22"/><stop offset=".5" stop-color="#ffc44d"/><stop offset="1" stop-color="#f5b942"/>
-    </linearGradient>
-    <linearGradient id="boxFront" x1="205" y1="217" x2="307" y2="340" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#d89542"/><stop offset="1" stop-color="#a95f23"/>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#087F5B"/>
+      <stop offset="1" stop-color="#12B886"/>
     </linearGradient>
   </defs>
-
-  <!-- Three circular arrows turn discarded objects into useful value. -->
-  <path d="M126 184c34-58 96-92 162-85 40 4 77 22 106 49l18-22c6-7 18-4 19 6l8 93c1 8-6 15-14 14l-91-14c-10-2-13-14-6-21l20-17c-22-18-49-29-78-31-42-3-81 17-104 52-7 11-21 15-32 8-12-6-15-21-8-32Z" fill="url(#green)"/>
-  <path d="M405 258c10-2 20 5 22 15 13 67-16 135-73 173-34 23-76 33-116 28l-1 29c0 10-12 15-20 9l-74-58c-7-5-7-15 0-20l75-56c8-6 20 0 19 10v27c28 5 57-1 81-17 35-23 54-64 48-106-2-16 8-31 24-34l15-3Z" fill="url(#deep)"/>
-  <path d="M180 438c-9 9-24 9-33 0-49-47-67-119-45-183 13-39 40-72 74-94l-17-23c-6-8 0-19 10-19l94 4c8 0 14 8 11 16l-31 88c-3 10-16 10-21 2l-13-24c-24 14-42 37-51 64-13 40-3 84 26 114 11 11 11 29 0 40l-4 5Z" fill="url(#green)"/>
-
-  <!-- The box represents household clutter offered through the marketplace. -->
-  <path d="m256 203 76 35-76 37-76-37 76-35Z" fill="#ffd889"/>
-  <path d="m180 238 76 37v82l-76-39v-80Z" fill="url(#boxFront)"/>
-  <path d="m332 238-76 37v82l76-39v-80Z" fill="#c77a2d"/>
-  <path d="m228 216 77 36-22 11-77-36 22-11Z" fill="#fff1bd" opacity=".92"/>
-  <path d="m283 263 22-11v31l-22 11v-31Z" fill="#e9a947"/>
-
-  <!-- A trusted route connects customers, the owner and merchants. -->
-  <path d="M67 315c31 27 102 44 186 42 98-2 181-30 203-66" fill="none" stroke="#fff9e8" stroke-width="31" stroke-linecap="round" opacity=".96"/>
-  <path d="M67 315c31 27 102 44 186 42 98-2 181-30 203-66" fill="none" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
-  <circle cx="67" cy="315" r="10" fill="#ee9f22"/>
-  <path d="m448 273 25 8-17 20" fill="none" stroke="#f5b942" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
+  <rect x="12" y="13" width="27" height="17" rx="5" fill="#ffffff" opacity="0.95"/>
+  <rect x="16" y="19" width="13" height="2.6" rx="1.3" fill="#087F5B"/>
+  <rect x="16" y="24" width="19" height="2.2" rx="1.1" fill="#9FBAB1"/>
+  <rect x="29" y="34" width="23" height="17" rx="5" fill="#ffffff" opacity="0.92"/>
+  <rect x="33" y="40" width="15" height="2.6" rx="1.3" fill="#E4572E"/>
+  <rect x="33" y="45" width="10" height="2.2" rx="1.1" fill="#9FBAB1"/>
+  <circle cx="45" cy="21" r="6.5" fill="#FFD166"/>
+  <circle cx="42.5" cy="18.5" r="2" fill="#FFE9A8"/>
+  <rect x="12" y="34" width="13" height="17" rx="5" fill="#0B2447" opacity="0.92"/>
+  <rect x="14.5" y="39" width="8" height="2.4" rx="1.2" fill="#19A7CE"/>
+  <rect x="14.5" y="44" width="6" height="2" rx="1" fill="#19A7CE" opacity="0.7"/>
 </svg>

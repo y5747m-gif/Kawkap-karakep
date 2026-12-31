@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desc_clock">ساعة رقمية أنيقة يمكنك تخصيص كل شيء فيها</string>
+    <string name="desc_date">تاريخ اليوم بخط جميل وصيغ متعددة</string>
+    <string name="desc_battery">حالة البطارية بنسبة وشريط تقدم</string>
+    <string name="desc_note">ملاحظة سريعة تظهر دائمًا أمامك</string>
+    <string name="desc_counter">عدّاد بلمسة واحدة مع هدف وبيان تقدم</string>
+    <string name="desc_countdown">عد تنازلي لأي مناسبة أو موعد</string>
+    <string name="desc_tasks">مهامك اليومية مع شريط إنجاز</string>
+    <string name="desc_quote">اقتباس أو ذِكر جديد كل يوم</string>
+</resources>
