@@ -931,3 +931,296 @@ input[type='range']::-moz-range-thumb {
   .stat b { font-size: 1.5rem; }
   .hero-cta .btn-lg { width: 100%; }
 }
+
+/* =========================================================
+   خطوط التطبيق المضمّنة — نفس الخطوط الموجودة داخل APK
+   (تُحمَّل فقط عند اختيارها في الاستوديو)
+   ========================================================= */
+@font-face { font-family: 'K-tajawal'; src: url('/fonts/tajawal.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-cairo'; src: url('/fonts/cairo.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-almarai'; src: url('/fonts/almarai.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-amiri'; src: url('/fonts/amiri.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-changa'; src: url('/fonts/changa.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-elmessiri'; src: url('/fonts/elmessiri.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-reemkufi'; src: url('/fonts/reemkufi.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-notokufi'; src: url('/fonts/notokufi.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-ibmplex'; src: url('/fonts/ibmplex.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-lalezar'; src: url('/fonts/lalezar.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-baloo'; src: url('/fonts/baloo.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-poppins'; src: url('/fonts/poppins.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-montserrat'; src: url('/fonts/montserrat.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-inter'; src: url('/fonts/inter.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-orbitron'; src: url('/fonts/orbitron.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-spacegrotesk'; src: url('/fonts/spacegrotesk.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-bebas'; src: url('/fonts/bebas.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-russo'; src: url('/fonts/russo.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-pacifico'; src: url('/fonts/pacifico.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face { font-family: 'K-jetbrains'; src: url('/fonts/jetbrains.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+
+/* =========================================================
+   أشكال الساعة الخرافية + البطارية الاحترافية + الكومكس (الاستوديو)
+   ========================================================= */
+
+.studio-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+  margin: 10px 0 2px;
+}
+.font-row .chip-font {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.studio-input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--outline);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+/* ---- الساعة: نيون ---- */
+.clock-neon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0 2px;
+}
+.clock-neon-line {
+  width: 120px;
+  height: 2px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
+  box-shadow: 0 0 14px rgba(124,243,255,.9);
+}
+
+/* ---- الساعة: حلقة دائرية ---- */
+.clock-ring-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 96px;
+  min-height: 96px;
+}
+.clock-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  mask: radial-gradient(circle, transparent 62%, #000 63%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%);
+  filter: drop-shadow(0 0 10px rgba(124,243,255,.5));
+}
+.clock-ring-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+/* ---- الساعة: ساعتان منفصلتان ---- */
+.clock-split {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.clock-split-cell {
+  flex: 1;
+  min-width: 54px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.42);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+  line-height: 1;
+}
+
+/* ---- الساعة: تناظرية ---- */
+.clock-analog-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.clock-analog {
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.35));
+}
+
+/* ---- الساعة: بوب آرت ---- */
+.clock-pop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 86px;
+}
+.clock-pop-burst {
+  position: absolute;
+  inset: -6px -14px;
+  background: repeating-conic-gradient(from 0deg, #ffd83d 0deg 12deg, #ff9f1a 12deg 24deg);
+  clip-path: polygon(50% 0%, 61% 22%, 84% 12%, 78% 36%, 100% 50%, 78% 64%, 84% 88%, 61% 78%, 50% 100%, 39% 78%, 16% 88%, 22% 64%, 0% 50%, 22% 36%, 16% 12%, 39% 22%);
+  opacity: .92;
+  animation: pop-spin 24s linear infinite;
+}
+@keyframes pop-spin { to { transform: rotate(360deg); } }
+.clock-pop-time {
+  position: relative;
+  color: #16100a;
+  font-weight: 800;
+  -webkit-text-stroke: 1px rgba(255,255,255,.7);
+  text-shadow: 0 2px 0 rgba(255,255,255,.5);
+}
+
+/* ---- البطارية: واقعية ---- */
+.bat-real {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bat-real-body {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.85);
+  background: rgba(255,255,255,.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+}
+.bat-real-cap {
+  width: 6px;
+  height: 18px;
+  border-radius: 3px;
+  border: 2px solid rgba(255,255,255,.85);
+  border-right: none;
+  background: rgba(255,255,255,.35);
+}
+.bat-cell {
+  width: 8px;
+  height: 26px;
+  border-radius: 3px;
+  transition: background .25s ease;
+}
+.bat-real-pct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+
+/* ---- البطارية: حلقة ---- */
+.bat-ring-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 92px;
+  min-height: 92px;
+}
+.bat-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  mask: radial-gradient(circle, transparent 60%, #000 61%);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%);
+}
+.bat-ring-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-weight: 700;
+}
+
+/* ---- البطارية: شرائح ---- */
+.bat-segments {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  justify-content: center;
+}
+.bat-seg {
+  flex: 1;
+  max-width: 16px;
+  height: 11px;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* ---- البطارية: نصف دائرة ---- */
+.bat-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.bat-gauge span { margin-top: -10px; font-weight: 800; }
+
+/* ---- الكومكس ---- */
+.comic-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  background-image: radial-gradient(rgba(22,16,10,.20) 1.2px, transparent 1.3px);
+  background-size: 11px 11px;
+  border-radius: 14px;
+}
+.comic-badge {
+  position: relative;
+  z-index: 2;
+  padding: 6px 16px;
+  font-family: 'K-russo', system-ui, sans-serif;
+  font-size: 15px;
+  color: #1b1200;
+  background: #ffd83d;
+  border: 3px solid #16100a;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  transform: rotate(-6deg);
+  box-shadow: 2px 3px 0 #16100a;
+}
+.comic-bubble {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  padding: 12px 14px;
+  text-align: center;
+  line-height: 1.45;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(22,16,10,.62);
+  border: 2.5px solid #16100a;
+  border-radius: 16px;
+  box-shadow: 3px 4px 0 rgba(22,16,10,.55);
+}
+.comic-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  right: 26px;
+  width: 0;
+  height: 0;
+  border: 9px solid transparent;
+  border-top-color: #16100a;
+}
+.comic-caption {
+  position: relative;
+  z-index: 2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .9;
+}

@@ -27,8 +27,14 @@ public class WidgetConfig {
     // النصوص
     public String textColor = "#FFFFFF";
     public int textSizePct = 100;     // 60..200
-    public int fontIndex = 0;         // 0..6
+    public int fontIndex = 0;         // 0 = النظام، 1..11 عربية، 12..20 إنجليزية
     public boolean bold = true;
+
+    // أشكال متقدمة
+    public int clockStyle = 0;        // 0 زجاجي، 1 نيون، 2 حلقة، 3 منفصل، 4 تناظري، 5 كومكس
+    public int batteryStyle = 0;      // 0 شريط، 1 بطارية واقعية، 2 حلقة، 3 شرائح، 4 نصف دائرة
+    public String comicText = "أنت البطل اليوم! 🦸";
+    public int comicBadge = 0;        // 0..5
     public int align = 0;             // 0 مركز، 1 بداية
 
     // خصائص كل نوع
@@ -112,6 +118,14 @@ public class WidgetConfig {
                 c.bgMode = 1; c.bgGradA = "#1F2937"; c.bgGradB = "#3B556E";
                 c.bgOpacity = 62;
                 break;
+            case "comic":
+                c.name = "كومكس";
+                c.bgMode = 1; c.bgGradA = "#F59E0B"; c.bgGradB = "#EF4444";
+                c.textColor = "#FFFFFF";
+                c.bgOpacity = 88;
+                c.fontIndex = 10; // لاله زار — خط عرض كومكس عربي
+                c.comicText = "أنت البطل اليوم! 🦸";
+                break;
         }
         return c;
     }
@@ -146,6 +160,10 @@ public class WidgetConfig {
             o.put("fontIndex", fontIndex);
             o.put("bold", bold);
             o.put("align", align);
+            o.put("clockStyle", clockStyle);
+            o.put("batteryStyle", batteryStyle);
+            o.put("comicText", comicText);
+            o.put("comicBadge", comicBadge);
             o.put("showSeconds", showSeconds);
             o.put("use24h", use24h);
             o.put("showDateLine", showDateLine);
@@ -193,6 +211,10 @@ public class WidgetConfig {
             c.fontIndex = o.optInt("fontIndex", 0);
             c.bold = o.optBoolean("bold", true);
             c.align = o.optInt("align", 0);
+            c.clockStyle = o.optInt("clockStyle", 0);
+            c.batteryStyle = o.optInt("batteryStyle", 0);
+            c.comicText = o.optString("comicText", "أنت البطل اليوم! 🦸");
+            c.comicBadge = o.optInt("comicBadge", 0);
             c.showSeconds = o.optBoolean("showSeconds", false);
             c.use24h = o.optBoolean("use24h", true);
             c.showDateLine = o.optBoolean("showDateLine", true);

@@ -9,7 +9,8 @@ public enum WidgetTypes {
     COUNTER("counter", "عدّاد", "🔢"),
     COUNTDOWN("countdown", "عد تنازلي", "⏳"),
     TASKS("tasks", "المهام", "✅"),
-    QUOTE("quote", "اقتباس اليوم", "💡");
+    QUOTE("quote", "اقتباس اليوم", "💡"),
+    COMIC("comic", "كومكس", "💥");
 
     public final String key;
     public final String title;

@@ -30,9 +30,35 @@ import java.util.Locale;
  */
 public final class WidgetRenderer {
 
-    public static final int FONT_COUNT = 7;
+    public static final int FONT_COUNT = 21;
+    /** ٠ = خط النظام، ١–١١ عربية، ١٢–٢٠ إنجليزية (كلها مضمّنة داخل APK). */
     public static final String[] FONT_NAMES = {
-            "افتراضي", "خفيف", "متوسط", "مُكثّف", "رفيع", "سيريف", "أحادي المسافة"
+            "النظام",
+            "تجوال (عربي)", "القاهرة (عربي)", "المراعي (عربي)", "أميري (عربي)",
+            "شانغا (عربي)", "المسيري (عربي)", "ريم كوفي (عربي)", "نوتو كوفي (عربي)",
+            "آي بي إم (عربي)", "لاله زار (عربي)", "بلو (عربي)",
+            "Poppins (EN)", "Montserrat (EN)", "Inter (EN)", "Orbitron (EN)",
+            "Space Grotesk (EN)", "Bebas Neue (EN)", "Russo One (EN)",
+            "Pacifico (EN)", "JetBrains Mono (EN)"
+    };
+    /** مفاتيح خطوط res/font — "" يعني خط النظام. */
+    public static final String[] FONT_KEYS = {
+            "",
+            "tajawal", "cairo", "almarai", "amiri", "changa", "elmessiri",
+            "reemkufi", "notokufi", "ibmplex", "lalezar", "baloo",
+            "poppins", "montserrat", "inter", "orbitron", "spacegrotesk",
+            "bebas", "russo", "pacifico", "jetbrains"
+    };
+    public static final int FONT_AR_FROM = 1, FONT_AR_TO = 11;
+    public static final int FONT_EN_FROM = 12, FONT_EN_TO = 20;
+    public static final String[] CLOCK_STYLES = {
+            "زجاجي رقمي", "نيون متوهّج", "حلقة دائرية", "ساعتان منفصلتان", "تناظرية", "بوب آرت"
+    };
+    public static final String[] BATTERY_STYLES = {
+            "شريط أنيق", "بطارية واقعية", "حلقة دائرية", "شرائح مقسّمة", "نصف دائرة"
+    };
+    public static final String[] COMIC_BADGES = {
+            "BOOM!", "POW!", "WOW!", "أحسنت!", "انطلق!", "خارق!"
     };
 
     private WidgetRenderer() {
@@ -214,9 +240,23 @@ public final class WidgetRenderer {
         int layoutId = ctx.getResources().getIdentifier(type.layoutName(), "layout", pkg);
         RemoteViews rv = new RemoteViews(pkg, layoutId);
 
-        // الخلفية
+        // الخلفية + رسومات الأشكال المتقدمة
         try {
             rv.setImageViewBitmap(R.id.widget_bg, buildBackground(ctx, wDp, hDp, c));
+            Bitmap art = null;
+            if (type == WidgetTypes.CLOCK) art = WidgetArt.clock(ctx, wDp, hDp, c);
+            else if (type == WidgetTypes.BATTERY) art = WidgetArt.battery(ctx, wDp, hDp, c,
+                    BatteryReader.currentLevel(ctx));
+            else if (type == WidgetTypes.COMIC) art = WidgetArt.comic(ctx, wDp, hDp, c);
+            int artId = ctx.getResources().getIdentifier("widget_art", "id", pkg);
+            if (artId != 0) {
+                if (art != null) {
+                    rv.setViewVisibility(artId, android.view.View.VISIBLE);
+                    rv.setImageViewBitmap(artId, art);
+                } else {
+                    rv.setViewVisibility(artId, android.view.View.GONE);
+                }
+            }
         } catch (Exception ignored) {
         }
 
@@ -234,19 +274,30 @@ public final class WidgetRenderer {
         boolean isTextClock = false;
         String clockPattern = null;
         String subPattern = null;
+        int fontOverride = -1; // -1 = استخدام fontIndex، قيمة أخرى = إخفاء كومة النص الرئيسية
 
         switch (type) {
             case CLOCK: {
+                int style = Math.max(0, Math.min(5, c.clockStyle));
                 isTextClock = true;
                 clockPattern = c.use24h
                         ? (c.showSeconds ? "HH:mm:ss" : "HH:mm")
                         : (c.showSeconds ? "h:mm:ss a" : "h:mm a");
                 subPattern = "EEEE, d MMMM";
                 textBaseSize = 42;
-                rv.setViewVisibility(R.id.clock_sub, c.showDateLine ? android.view.View.VISIBLE : android.view.View.GONE);
-                rv.setTextViewText(R.id.clock_label, c.labelText);
+                if (style == 1) textBaseSize = 44;      // نيون
+                if (style == 2) textBaseSize = 28;      // حلقة دائرية
+                if (style == 5) textBaseSize = 38;      // بوب آرت
+                rv.setViewVisibility(R.id.clock_split,
+                        style == 3 ? android.view.View.VISIBLE : android.view.View.GONE);
+                boolean showSub = c.showDateLine && style != 4;
+                rv.setViewVisibility(R.id.clock_sub,
+                        showSub ? android.view.View.VISIBLE : android.view.View.GONE);
+                rv.setTextViewText(R.id.clock_label, style == 4 ? "" : c.labelText);
                 rv.setViewVisibility(R.id.clock_label,
-                        c.labelText == null || c.labelText.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
+                        (style == 4 || c.labelText == null || c.labelText.isEmpty())
+                                ? android.view.View.GONE : android.view.View.VISIBLE);
+                if (style == 3 || style == 4) fontOverride = -2; // إخفاء الكومة الرئيسية
                 break;
             }
             case DATE: {
@@ -269,11 +320,16 @@ public final class WidgetRenderer {
             }
             case BATTERY: {
                 int pct = BatteryReader.currentLevel(ctx);
+                int style = Math.max(0, Math.min(4, c.batteryStyle));
                 mainText = pct + "٪";
-                textBaseSize = 30;
-                rv.setViewVisibility(R.id.battery_icon, c.showBatteryIcon ? android.view.View.VISIBLE : android.view.View.GONE);
+                textBaseSize = style == 3 ? 26 : 30;
+                boolean artDrawsNumber = (style == 1 || style == 2 || style == 4);
+                if (artDrawsNumber) fontOverride = -2;
+                rv.setViewVisibility(R.id.battery_icon,
+                        (style == 0 && c.showBatteryIcon) ? android.view.View.VISIBLE : android.view.View.GONE);
                 rv.setTextViewText(R.id.battery_status, c.batteryLabel);
-                rv.setViewVisibility(R.id.battery_bar, c.showBar ? android.view.View.VISIBLE : android.view.View.GONE);
+                rv.setViewVisibility(R.id.battery_bar,
+                        (style == 0 && c.showBar) ? android.view.View.VISIBLE : android.view.View.GONE);
                 rv.setProgressBar(R.id.battery_bar, 100, pct, false);
                 break;
             }
@@ -348,9 +404,32 @@ public final class WidgetRenderer {
                 rv.setTextViewText(R.id.quote_author, "— " + Quotes.SET_NAMES[Math.max(0, Math.min(2, c.quoteSet))]);
                 break;
             }
+            case COMIC: {
+                mainText = c.comicText == null || c.comicText.isEmpty()
+                        ? "أنت البطل اليوم! 🦸" : c.comicText;
+                textBaseSize = 20;
+                int badgeIdx = Math.max(0, Math.min(COMIC_BADGES.length - 1, c.comicBadge));
+                rv.setTextViewText(R.id.comic_badge, COMIC_BADGES[badgeIdx]);
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    rv.setString(R.id.comic_badge, "setFontKey", "russo");
+                }
+                rv.setTextColor(R.id.comic_badge, 0xFF1B1200);
+                rv.setTextViewText(R.id.comic_caption, "كومكس كوكب");
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    rv.setString(R.id.comic_caption, "setFontKey",
+                            c.fontIndex > 0 ? FONT_KEYS[Math.min(FONT_COUNT - 1, c.fontIndex)] : "tajawal");
+                }
+                rv.setTextColor(R.id.comic_caption, 0xCCFFFFFF);
+                break;
+            }
         }
 
-        applyFontStack(ctx, rv, c, mainText, textBaseSize, isTextClock, clockPattern, subPattern);
+        applyFontStack(ctx, rv, c, mainText, textBaseSize, isTextClock, clockPattern, subPattern, fontOverride, "font");
+        if (type == WidgetTypes.CLOCK && c.clockStyle == 3) {
+            // الساعتان المنفصلتان: تطبيق الخط المختار على HH و mm
+            applyFontStack(ctx, rv, c, "", 46, true, c.use24h ? "HH" : "hh", null, -1, "hh");
+            applyFontStack(ctx, rv, c, "", 46, true, "mm", null, -1, "mm");
+        }
 
         // اللمسات التفاعلية (لا تُفعَّل في المعاينة)
         if (!forPreview) {
@@ -406,18 +485,35 @@ public final class WidgetRenderer {
     private static void applyFontStack(Context ctx, RemoteViews rv, WidgetConfig c,
                                        String text, int baseSize, boolean isTextClock,
                                        String clockPattern, String subPattern) {
-        int idx = Math.max(0, Math.min(FONT_COUNT - 1, c.fontIndex));
+        applyFontStack(ctx, rv, c, text, baseSize, isTextClock, clockPattern, subPattern, -1, "font");
+    }
+
+    /**
+     * idxOverride: -1 يستخدم fontIndex، -2 يخفي كل عناصر الكومة (تغير الرسم بالكانفاس)،
+     * وأي قيمة >= 0 تفرض خطًا محددًا.
+     */
+    private static void applyFontStack(Context ctx, RemoteViews rv, WidgetConfig c,
+                                       String text, int baseSize, boolean isTextClock,
+                                       String clockPattern, String subPattern,
+                                       int idxOverride, String prefix) {
+        int idx = idxOverride == -2 ? -1
+                : (idxOverride >= 0 ? Math.min(FONT_COUNT - 1, idxOverride)
+                : Math.max(0, Math.min(FONT_COUNT - 1, c.fontIndex)));
         float size = Math.max(6, baseSize * Math.max(50, Math.min(200, c.textSizePct)) / 100f);
         int color = parseColor(c.textColor, 0xFFFFFFFF);
         int paintFlags = Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG
                 | (c.bold ? Paint.FAKE_BOLD_TEXT_FLAG : 0);
 
         for (int i = 0; i < FONT_COUNT; i++) {
-            int id = ctx.getResources().getIdentifier("font_" + i, "id", ctx.getPackageName());
+            int id = ctx.getResources().getIdentifier(prefix + "_" + i, "id", ctx.getPackageName());
             if (id == 0) continue;
             rv.setViewVisibility(id, i == idx ? android.view.View.VISIBLE : android.view.View.GONE);
             if (i != idx) continue;
             rv.setTextColor(id, color);
+            // الخط المضمّن يُضبط وقت التشغيل عبر FontTextView/FontTextClock (أندرويد ٨+)
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                rv.setString(id, "setFontKey", FONT_KEYS[Math.max(0, Math.min(FONT_COUNT - 1, i))]);
+            }
             rv.setInt(id, "setPaintFlags", paintFlags);
             rv.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_SP, size);
             if (isTextClock) {
@@ -429,7 +525,7 @@ public final class WidgetRenderer {
                 rv.setTextViewText(id, text);
             }
         }
-        if (isTextClock && subPattern != null) {
+        if ("font".equals(prefix) && isTextClock && subPattern != null) {
             int subId = ctx.getResources().getIdentifier("clock_sub", "id", ctx.getPackageName());
             if (subId != 0) {
                 rv.setCharSequence(subId, "setFormat24Hour", subPattern);

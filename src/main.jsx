@@ -6,10 +6,10 @@ import './styles.css';
    ودجتس كوكب — موقع تحميل تطبيق صناعة الودجت (APK مجاني)
    ========================================================= */
 
-const APK_PATH = '/downloads/KawkapWidgets-v1.0.0.apk';
-const APK_VERSION = 'v1.0.0';
-const APK_SIZE_KB = 133;
-const APK_SHA256 = '633984cd35d32b3144006bb35f32597d45c950295afeef9aa2c48d0439627f8f';
+const APK_PATH = '/downloads/KawkapWidgets-v1.1.0.apk';
+const APK_VERSION = 'v1.1.0';
+const APK_SIZE_KB = 1036;
+const APK_SHA256 = 'b6a68485a1df5598c7786b5bea29eb2ee263b6f19e82c638359e73f95f7ae3b6';
 
 const TYPES = [
   { key: 'clock', emoji: '⏰', title: 'ساعة رقمية', desc: 'ساعة حيّة بخطوط وأنماط لا تنتهي، مع تاريخ أسفلها وثوانٍ اختيارية.' },
@@ -20,17 +20,21 @@ const TYPES = [
   { key: 'countdown', emoji: '⏳', title: 'عد تنازلي', desc: 'كم يوم باقي لمناسبتك؟ يُحدَّث تلقائيًا كل دقيقة حتى لحظة الوصول.' },
   { key: 'tasks', emoji: '✅', title: 'المهام', desc: 'مهامك اليومية مع شريط إنجاز والمهمة التالية — تُدار من التطبيق.' },
   { key: 'quote', emoji: '💡', title: 'اقتباس اليوم', desc: 'حِكم أو أذكار أو عبارات تحفيزية، اقتباس جديد كل يوم دون إنترنت.' },
+  { key: 'comic', emoji: '💥', title: 'كومكس', desc: 'ودجت بأسلوب القصص المصوّرة: فقاعة حوار، نقاط هالفتون، شارة BOOM! وشعاع نجمي — بخط عربي كوميدي.' },
 ];
 
 const FEATURES = [
   { emoji: '🪟', title: 'زجاج احترافي وتخصيص بلا حدود', desc: 'ودجت زجاجية مصنّفة بحافة مضيئة ولمعة ضوئية وظل ناعم يطفو فوق خلفيتك — مع تدرّجات لونية، شفافية ٢٠–١٠٠٪، زوايا حتى ٤٠dp، وأي لون بكود hex.' },
-  { emoji: '🔤', title: '٧ خطوط وأحجام حرة', desc: 'خطوط أندرويد النظام بأوزانها: عادي، خفيف، متوسط، مكثّف، رفيع، سيريف، أحادي المسافة — مع تكبير حتى ٢٠٠٪ وتصغير حتى ٦٠٪.' },
+  { emoji: '🔤', title: '٢١ خطًا عربيًا وإنجليزيًا', desc: '١١ خطًا عربيًا (تجوال، القاهرة، المراعي، أميري، شانغا، المسيري، ريم كوفي، نوتو كوفي، آي بي إم، لاله زار، بلو) و٩ خطوط إنجليزية (Poppins، Montserrat، Inter، Orbitron، Bebas، Russo One، Pacifico…) — كلها مضمّنة داخل التطبيق وتُحمَّل دون إنترنت.' },
   { emoji: '👁️', title: 'معاينة حية فورية', desc: 'كل تغيير تراه في الاستوديو لحظيًا قبل التثبيت — تمامًا كما سيظهر على الشاشة الرئيسية.' },
   { emoji: '👆', title: 'أزرار داخل الودجت', desc: 'عدّادك يعمل من الشاشة الرئيسية بلا فتح التطبيق: زيادة، إنقاص، تصفير — بلمسة مباشرة.' },
   { emoji: '🌙', title: 'وضع داكن وتلقائي', desc: 'التطبيق يتبع ثيم جهازك تلقائيًا، أو ثبّت الوضع الذي تحب بضغطة واحدة.' },
   { emoji: '💾', title: 'نسخ احتياطي وتصدير', desc: 'صدّر كل تصاميمك ومهامك في ملف واحد واستعدها على أي جهاز — بياناتك ملكك.' },
   { emoji: '📴', title: 'يعمل دون إنترنت', desc: 'كل شيء يحدث على جهازك: لا حسابات، لا خوادم، لا اتصال لازم. الودجت تعمل حتى في وضع الطيران.' },
-  { emoji: '🚀', title: 'خفيف كالريشة', desc: 'أقل من ربع ميغا! لا إطار عمل ثقيل ولا مكتبات — Java أصلية نقية تجعل البطارية ترتاح.' },
+  { emoji: '🚀', title: 'خفيف وأصلي', desc: 'ميجابايت واحد فقط يحتوي التطبيق و٢١ خطًا كاملًا! لا إطار عمل ثقيل ولا مكتبات — Java أصلية نقية تجعل البطارية ترتاح.' },
+  { emoji: '💥', title: 'ودجت كومكس', desc: 'ودجت بأسلوب القصص المصوّرة: فقاعة حوار، إطار حبر سميك، نقاط هالفتون، شعاع نجمي وشارة BOOM! أو POW! — مع نص تختاره بنفسك.' },
+  { emoji: '🕰️', title: '٦ أشكال ساعة خرافية', desc: 'زجاجي رقمي، نيون متوهّج، حلقة دائرية بعدّاد ثوانٍ، ساعتان منفصلتان، ساعة تناظرية كاملة العقارب، وبوب آرت نجمي — تُحدَّث كل دقيقة أو ثانية.' },
+  { emoji: '🔋', title: '٥ أشكال بطارية احترافية', desc: 'شريط أنيق، بطارية واقعية بعشر خلايا وغطاء معدني، حلقة دائرية مضيئة، شرائح مقسّمة، وعدّاد نصف دائري بإبرة — مع تلوين تلقائي حسب المستوى.' },
   { emoji: '🎁', title: 'مجاني للأبد', desc: 'كل المميزات مفتوحة من اللحظة الأولى: لا اشتراكات، لا مشتريات داخلية، لا إعلانات، ولا «نسخة Pro».' },
 ];
 
@@ -44,6 +48,10 @@ const PRESETS = [
   { key: 'sea', name: 'بحري', mode: 1, a: '#155E9E', b: '#19A7CE', text: '#FFFFFF', opacity: 60 },
   { key: 'gold', name: 'ذهبي', mode: 1, a: '#3F2E3E', b: '#D4A373', text: '#FFF1DB', opacity: 64 },
   { key: 'charcoal', name: 'فحمي', mode: 0, bg: '#1B2630', text: '#E6F4EF', opacity: 66 },
+  { key: 'neon', name: 'نيون', mode: 1, a: '#06121F', b: '#0E7490', text: '#E6FEFF', opacity: 62, clockStyle: 1, fontIndex: 15 },
+  { key: 'comic', name: 'كومكس', mode: 1, a: '#F59E0B', b: '#EF4444', text: '#FFFFFF', opacity: 90, clockStyle: 5, batteryStyle: 1, fontIndex: 10, bgRadius: 20 },
+  { key: 'royal', name: 'ملكي', mode: 1, a: '#2A1B0F', b: '#B98B4E', text: '#FFF3DA', opacity: 70, clockStyle: 4, batteryStyle: 4, fontIndex: 4 },
+  { key: 'cyber', name: 'سايبر', mode: 1, a: '#11123A', b: '#7C3AED', text: '#EDE9FE', opacity: 66, clockStyle: 2, batteryStyle: 2, fontIndex: 20 },
 ];
 
 const SWATCHES = [
@@ -53,14 +61,35 @@ const SWATCHES = [
 ];
 
 const DEMO_FONTS = [
-  { name: 'افتراضي', css: "'Tajawal', system-ui", weight: 700 },
-  { name: 'خفيف', css: "'Tajawal', system-ui", weight: 300 },
-  { name: 'متوسط', css: "'Tajawal', system-ui", weight: 500 },
-  { name: 'مكثّف', css: "'Tajawal', system-ui", weight: 800 },
-  { name: 'رفيع', css: "'Tajawal', system-ui", weight: 200 },
-  { name: 'سيريف', css: "Georgia, 'Times New Roman', serif", weight: 700 },
-  { name: 'أحادي', css: "'Courier New', monospace", weight: 700 },
+  { name: 'النظام', css: 'system-ui, -apple-system, sans-serif', weight: 700 },
+  { name: 'تجوال', css: "'K-tajawal', system-ui, sans-serif", weight: 400 },
+  { name: 'القاهرة', css: "'K-cairo', system-ui, sans-serif", weight: 400 },
+  { name: 'المراعي', css: "'K-almarai', system-ui, sans-serif", weight: 400 },
+  { name: 'أميري', css: "'K-amiri', Georgia, serif", weight: 400 },
+  { name: 'شانغا', css: "'K-changa', system-ui, sans-serif", weight: 400 },
+  { name: 'المسيري', css: "'K-elmessiri', system-ui, sans-serif", weight: 400 },
+  { name: 'ريم كوفي', css: "'K-reemkufi', system-ui, sans-serif", weight: 400 },
+  { name: 'نوتو كوفي', css: "'K-notokufi', system-ui, sans-serif", weight: 400 },
+  { name: 'آي بي إم', css: "'K-ibmplex', system-ui, sans-serif", weight: 400 },
+  { name: 'لاله زار', css: "'K-lalezar', system-ui, sans-serif", weight: 400 },
+  { name: 'بلو', css: "'K-baloo', system-ui, sans-serif", weight: 400 },
+  { name: 'Poppins', css: "'K-poppins', system-ui, sans-serif", weight: 400 },
+  { name: 'Montserrat', css: "'K-montserrat', system-ui, sans-serif", weight: 400 },
+  { name: 'Inter', css: "'K-inter', system-ui, sans-serif", weight: 400 },
+  { name: 'Orbitron', css: "'K-orbitron', system-ui, sans-serif", weight: 400 },
+  { name: 'Space Grotesk', css: "'K-spacegrotesk', system-ui, sans-serif", weight: 400 },
+  { name: 'Bebas Neue', css: "'K-bebas', system-ui, sans-serif", weight: 400 },
+  { name: 'Russo One', css: "'K-russo', system-ui, sans-serif", weight: 400 },
+  { name: 'Pacifico', css: "'K-pacifico', system-ui, cursive", weight: 400 },
+  { name: 'JetBrains Mono', css: "'K-jetbrains', ui-monospace, monospace", weight: 400 },
 ];
+
+const AR_FONTS = { from: 1, to: 11 };
+const EN_FONTS = { from: 12, to: 20 };
+
+const CLOCK_STYLES = ['زجاجي رقمي', 'نيون متوهّج', 'حلقة دائرية', 'ساعتان منفصلتان', 'تناظرية', 'بوب آرت'];
+const BATTERY_STYLES = ['شريط أنيق', 'بطارية واقعية', 'حلقة دائرية', 'شرائح مقسّمة', 'نصف دائرة'];
+const COMIC_BADGES = ['BOOM!', 'POW!', 'WOW!', 'أحسنت!', 'انطلق!', 'خارق!'];
 
 const QUOTES = [
   { text: 'من جدّ وجد، ومن زرع حصد.', set: 'حِكَم' },
@@ -203,11 +232,14 @@ function DemoWidget({ cfg, now, batteryLevel }) {
   switch (cfg.type) {
     case 'clock':
       body = (
-        <>
-          {cfg.labelText ? <span style={{ fontSize: 13 * scale }}>{cfg.labelText}</span> : null}
-          <span style={{ fontSize: 46 * scale, lineHeight: 1 }}>{timeStr}</span>
-          {cfg.showDateLine ? <span style={{ fontSize: 13 * scale, opacity: 0.85 }}>{dateLine}</span> : null}
-        </>
+        <ClockShape
+          style={cfg.clockStyle || 0}
+          cfg={cfg}
+          now={now}
+          timeStr={timeStr}
+          dateLine={dateLine}
+          scale={scale}
+        />
       );
       break;
     case 'date': {
@@ -226,18 +258,12 @@ function DemoWidget({ cfg, now, batteryLevel }) {
     }
     case 'battery': {
       const pct = batteryLevel == null ? 85 : batteryLevel;
-      body = (
-        <>
-          {cfg.showBatteryIcon ? <span style={{ fontSize: 30 * scale }}>🔋</span> : null}
-          <span style={{ fontSize: 32 * scale }}>{AR_NUM(pct)}٪</span>
-          <span style={{ fontSize: 12 * scale, opacity: 0.85 }}>{cfg.batteryLabel}</span>
-          {cfg.showBar ? (
-            <GlassBar pct={pct} />
-          ) : null}
-        </>
-      );
+      body = <BatteryShape style={cfg.batteryStyle || 0} pct={pct} cfg={cfg} scale={scale} />;
       break;
     }
+    case 'comic':
+      body = <ComicBody cfg={cfg} scale={scale} />;
+      break;
     case 'note':
       body = (
         <>
@@ -362,7 +388,206 @@ const DEFAULT_DEMO = {
   showNextTask: true,
   showQuoteAuthor: true,
   targetMillis: Date.now() + 7 * 86400000,
+  clockStyle: 0,
+  batteryStyle: 0,
+  comicText: 'أنت البطل اليوم! 🦸',
+  comicBadge: 0,
 };
+
+/* ---------------- أشكال الساعة الخرافية ---------------- */
+
+function AnalogFace({ now, scale }) {
+  const sec = now.getSeconds();
+  const min = now.getMinutes() + sec / 60;
+  const hour = (now.getHours() % 12) + min / 60;
+  const size = 116 * Math.min(1.3, Math.max(0.8, scale));
+  const c = size / 2;
+  const hand = (angleDeg, len, width, color) => {
+    const a = (angleDeg - 90) * Math.PI / 180;
+    return (
+      <line
+        x1={c} y1={c}
+        x2={c + Math.cos(a) * len} y2={c + Math.sin(a) * len}
+        stroke={color} strokeWidth={width} strokeLinecap="round"
+      />
+    );
+  };
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="clock-analog" aria-hidden="true">
+      <circle cx={c} cy={c} r={c - 3} fill="rgba(8,12,20,.55)" stroke="rgba(255,255,255,.75)" strokeWidth="1.6" />
+      {Array.from({ length: 60 }).map((_, i) => {
+        const a = (i * 6 - 90) * Math.PI / 180;
+        const major = i % 5 === 0;
+        const r0 = c - (major ? 13 : 7) - 3;
+        const r1 = c - 5;
+        return (
+          <line key={i}
+            x1={c + Math.cos(a) * r0} y1={c + Math.sin(a) * r0}
+            x2={c + Math.cos(a) * r1} y2={c + Math.sin(a) * r1}
+            stroke={major ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.42)'}
+            strokeWidth={major ? 2 : 1} />
+        );
+      })}
+      {hand(hour * 30, size * 0.26, 4.4, '#ffffff')}
+      {hand(min * 6, size * 0.37, 3.2, '#e8f5f1')}
+      {hand(sec * 6, size * 0.41, 1.5, '#7cf3ff')}
+      <circle cx={c} cy={c} r="4" fill="#fff" />
+      <circle cx={c} cy={c} r="1.8" fill="#0b2447" />
+    </svg>
+  );
+}
+
+function ClockShape({ style, cfg, now, timeStr, dateLine, scale }) {
+  const glow = '0 0 18px rgba(124,243,255,.75), 0 0 42px rgba(18,184,134,.45)';
+  if (style === 1) {
+    return (
+      <div className="clock-neon">
+        <span style={{ fontSize: 46 * scale, lineHeight: 1, textShadow: glow }}>{timeStr}</span>
+        {cfg.showDateLine ? <span style={{ fontSize: 12 * scale, opacity: 0.8 }}>{dateLine}</span> : null}
+        <span className="clock-neon-line" />
+      </div>
+    );
+  }
+  if (style === 2) {
+    const pct = ((now.getSeconds() || 60) / 60) * 360;
+    return (
+      <div className="clock-ring-wrap" style={{ width: 132 * scale, height: 132 * scale }}>
+        <div className="clock-ring" style={{
+          background: `conic-gradient(from -90deg, rgba(124,243,255,.95) ${pct}deg, rgba(255,255,255,.14) ${pct}deg 360deg)`,
+        }} />
+        <div className="clock-ring-inner">
+          <span style={{ fontSize: 26 * scale, lineHeight: 1 }}>{timeStr}</span>
+          {cfg.showDateLine ? <span style={{ fontSize: 9 * scale, opacity: 0.8 }}>{dateLine}</span> : null}
+        </div>
+      </div>
+    );
+  }
+  if (style === 3) {
+    const parts = timeStr.split(/[:\s]/).filter(Boolean);
+    const left = parts[0] || '00';
+    const right = parts[1] || '00';
+    return (
+      <div className="clock-split">
+        <span className="clock-split-cell" style={{ fontSize: 42 * scale }}>{left}</span>
+        <span className="clock-split-cell" style={{ fontSize: 42 * scale }}>{right}</span>
+      </div>
+    );
+  }
+  if (style === 4) {
+    return (
+      <div className="clock-analog-wrap">
+        <AnalogFace now={now} scale={scale} />
+        {cfg.showDateLine ? <span style={{ fontSize: 10 * scale, opacity: 0.85 }}>{dateLine}</span> : null}
+      </div>
+    );
+  }
+  if (style === 5) {
+    return (
+      <div className="clock-pop">
+        <span className="clock-pop-burst" />
+        <span className="clock-pop-time" style={{ fontSize: 34 * scale }}>{timeStr}</span>
+      </div>
+    );
+  }
+  return (
+    <>
+      {cfg.labelText ? <span style={{ fontSize: 13 * scale }}>{cfg.labelText}</span> : null}
+      <span style={{ fontSize: 46 * scale, lineHeight: 1 }}>{timeStr}</span>
+      {cfg.showDateLine ? <span style={{ fontSize: 13 * scale, opacity: 0.85 }}>{dateLine}</span> : null}
+    </>
+  );
+}
+
+/* ---------------- أشكال البطارية الاحترافية ---------------- */
+
+function BatteryShape({ style, pct, cfg, scale }) {
+  const level = Math.max(0, Math.min(100, pct == null ? 85 : pct));
+  const tone = level > 60 ? '#34d399' : level > 25 ? '#fbbf24' : '#f87171';
+  if (style === 1) {
+    const cells = 10;
+    const filled = Math.round((level / 100) * cells);
+    return (
+      <div className="bat-real">
+        <div className="bat-real-body">
+          {Array.from({ length: cells }).map((_, i) => (
+            <span key={i} className="bat-cell" style={{ background: i < filled ? tone : 'rgba(255,255,255,.16)' }} />
+          ))}
+          <span className="bat-real-pct" style={{ fontSize: 15 * scale }}>{AR_NUM(level)}٪</span>
+        </div>
+        <span className="bat-real-cap" />
+      </div>
+    );
+  }
+  if (style === 2) {
+    return (
+      <div className="bat-ring-wrap" style={{ width: 120 * scale, height: 120 * scale }}>
+        <div className="bat-ring" style={{
+          background: `conic-gradient(from -90deg, ${tone} ${level * 3.6}deg, rgba(255,255,255,.14) ${level * 3.6}deg 360deg)`,
+        }} />
+        <div className="bat-ring-inner">
+          <span style={{ fontSize: 24 * scale }}>{AR_NUM(level)}٪</span>
+          <span style={{ fontSize: 9 * scale, opacity: 0.8 }}>{cfg.batteryLabel}</span>
+        </div>
+      </div>
+    );
+  }
+  if (style === 3) {
+    const cells = 10;
+    const filled = Math.round((level / 100) * cells);
+    return (
+      <>
+        <span style={{ fontSize: 26 * scale }}>{AR_NUM(level)}٪</span>
+        <div className="bat-segments">
+          {Array.from({ length: cells }).map((_, i) => (
+            <span key={i} className="bat-seg" style={{
+              background: i < filled ? `linear-gradient(120deg, #ffffff, ${tone})` : 'rgba(255,255,255,.18)',
+            }} />
+          ))}
+        </div>
+        <span style={{ fontSize: 11 * scale, opacity: 0.85 }}>{cfg.batteryLabel}</span>
+      </>
+    );
+  }
+  if (style === 4) {
+    const angle = -90 + (level / 100) * 180;
+    const a = (angle * Math.PI) / 180;
+    return (
+      <div className="bat-gauge">
+        <svg viewBox="0 0 120 70" width={150 * scale} height={88 * scale}>
+          <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="9" strokeLinecap="round" />
+          <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke={tone} strokeWidth="9" strokeLinecap="round"
+            strokeDasharray={`${(level / 100) * 157} 400`} />
+          <line x1="60" y1="62" x2={60 + Math.cos(a) * 38} y2={62 + Math.sin(a) * 38}
+            stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="60" cy="62" r="4" fill="#fff" />
+        </svg>
+        <span style={{ fontSize: 18 * scale }}>{AR_NUM(level)}٪</span>
+      </div>
+    );
+  }
+  return (
+    <>
+      {cfg.showBatteryIcon ? <span style={{ fontSize: 30 * scale }}>🔋</span> : null}
+      <span style={{ fontSize: 32 * scale }}>{AR_NUM(level)}٪</span>
+      <span style={{ fontSize: 12 * scale, opacity: 0.85 }}>{cfg.batteryLabel}</span>
+      {cfg.showBar ? <GlassBar pct={level} /> : null}
+    </>
+  );
+}
+
+/* ---------------- لوحة الكومكس ---------------- */
+
+function ComicBody({ cfg, scale }) {
+  return (
+    <div className="comic-wrap">
+      <div className="comic-badge">{COMIC_BADGES[Math.min(cfg.comicBadge, COMIC_BADGES.length - 1)]}</div>
+      <div className="comic-bubble">
+        <span style={{ fontSize: 19 * scale }}>{cfg.comicText || 'أنت البطل اليوم! 🦸'}</span>
+      </div>
+      <span className="comic-caption" style={{ fontSize: 10 * scale }}>كومكس كوكب</span>
+    </div>
+  );
+}
 
 function Studio() {
   const [cfg, setCfg] = useState(DEFAULT_DEMO);
@@ -417,8 +642,20 @@ function Studio() {
                 type="button"
                 className="chip"
                 onClick={() => set(p.mode === 1
-                  ? { bgMode: 1, bgGradA: p.a, bgGradB: p.b, textColor: p.text, bgOpacity: p.opacity, glass: true, bgRadius: 26, contentPad: 14 }
-                  : { bgMode: 0, bgColor: p.bg, textColor: p.text, bgOpacity: p.opacity, glass: true, bgRadius: 26, contentPad: 14 })}
+                  ? {
+                    bgMode: 1, bgGradA: p.a, bgGradB: p.b, textColor: p.text, bgOpacity: p.opacity,
+                    glass: true, bgRadius: p.bgRadius || 26, contentPad: 14,
+                    ...(p.clockStyle != null ? { clockStyle: p.clockStyle } : {}),
+                    ...(p.batteryStyle != null ? { batteryStyle: p.batteryStyle } : {}),
+                    ...(p.fontIndex != null ? { fontIndex: p.fontIndex } : {}),
+                  }
+                  : {
+                    bgMode: 0, bgColor: p.bg, textColor: p.text, bgOpacity: p.opacity,
+                    glass: true, bgRadius: p.bgRadius || 26, contentPad: 14,
+                    ...(p.clockStyle != null ? { clockStyle: p.clockStyle } : {}),
+                    ...(p.batteryStyle != null ? { batteryStyle: p.batteryStyle } : {}),
+                    ...(p.fontIndex != null ? { fontIndex: p.fontIndex } : {}),
+                  })}
               >
                 {p.name}
               </button>
@@ -445,12 +682,29 @@ function Studio() {
         <div className="studio-row">
           <label className="studio-label">النص</label>
           <Swatches value={cfg.textColor} onPick={(textColor) => set({ textColor })} label="لون النص" />
-          <div className="chip-row">
-            {DEMO_FONTS.map((f, i) => (
-              <button key={f.name} type="button" className={`chip${cfg.fontIndex === i ? ' chip-on' : ''}`} onClick={() => set({ fontIndex: i })}>
-                {f.name}
-              </button>
-            ))}
+          <span className="studio-sub">خطوط عربية — ١١ خطًا</span>
+          <div className="chip-row font-row">
+            {DEMO_FONTS.slice(0, 1).concat(DEMO_FONTS.slice(AR_FONTS.from, AR_FONTS.to + 1)).map((f) => {
+              const i = DEMO_FONTS.indexOf(f);
+              return (
+                <button key={f.name} type="button" className={`chip chip-font${cfg.fontIndex === i ? ' chip-on' : ''}`}
+                  style={{ fontFamily: f.css }} onClick={() => set({ fontIndex: i })}>
+                  {f.name}
+                </button>
+              );
+            })}
+          </div>
+          <span className="studio-sub">English fonts — ٩ خطوط</span>
+          <div className="chip-row font-row">
+            {DEMO_FONTS.slice(EN_FONTS.from, EN_FONTS.to + 1).map((f) => {
+              const i = DEMO_FONTS.indexOf(f);
+              return (
+                <button key={f.name} type="button" className={`chip chip-font${cfg.fontIndex === i ? ' chip-on' : ''}`}
+                  style={{ fontFamily: f.css }} onClick={() => set({ fontIndex: i })}>
+                  {f.name}
+                </button>
+              );
+            })}
           </div>
           <div className="chip-row">
             <button type="button" className={`chip${cfg.align === 0 ? ' chip-on' : ''}`} onClick={() => set({ align: 0 })}>وسط</button>
@@ -471,6 +725,12 @@ function Studio() {
           <label className="studio-label">خيارات النوع</label>
           {cfg.type === 'clock' ? (
             <>
+              <div className="chip-row">
+                {CLOCK_STYLES.map((label, i) => (
+                  <button key={label} type="button" className={`chip${(cfg.clockStyle || 0) === i ? ' chip-on' : ''}`}
+                    onClick={() => set({ clockStyle: i })}>{label}</button>
+                ))}
+              </div>
               <Toggle label="إظهار الثواني" value={cfg.showSeconds} onChange={(showSeconds) => set({ showSeconds })} />
               <Toggle label="نظام ٢٤ ساعة" value={cfg.use24h} onChange={(use24h) => set({ use24h })} />
               <Toggle label="إظهار التاريخ" value={cfg.showDateLine} onChange={(showDateLine) => set({ showDateLine })} />
@@ -478,6 +738,12 @@ function Studio() {
           ) : null}
           {cfg.type === 'battery' ? (
             <>
+              <div className="chip-row">
+                {BATTERY_STYLES.map((label, i) => (
+                  <button key={label} type="button" className={`chip${(cfg.batteryStyle || 0) === i ? ' chip-on' : ''}`}
+                    onClick={() => set({ batteryStyle: i })}>{label}</button>
+                ))}
+              </div>
               <Toggle label="أيقونة البطارية" value={cfg.showBatteryIcon} onChange={(showBatteryIcon) => set({ showBatteryIcon })} />
               <Toggle label="شريط النسبة" value={cfg.showBar} onChange={(showBar) => set({ showBar })} />
             </>
@@ -491,10 +757,27 @@ function Studio() {
           {cfg.type === 'quote' ? (
             <Toggle label="إظهار اسم المجموعة" value={cfg.showQuoteAuthor} onChange={(showQuoteAuthor) => set({ showQuoteAuthor })} />
           ) : null}
+          {cfg.type === 'comic' ? (
+            <>
+              <div className="chip-row">
+                {COMIC_BADGES.map((label, i) => (
+                  <button key={label} type="button" className={`chip${(cfg.comicBadge || 0) === i ? ' chip-on' : ''}`}
+                    onClick={() => set({ comicBadge: i })}>{label}</button>
+                ))}
+              </div>
+              <input
+                className="studio-input"
+                value={cfg.comicText}
+                onChange={(e) => set({ comicText: e.target.value })}
+                placeholder="نص فقاعة الكومكس"
+                aria-label="نص فقاعة الكومكس"
+              />
+            </>
+          ) : null}
           {cfg.type === 'tasks' ? (
             <Toggle label="إظهار المهمة التالية" value={cfg.showNextTask} onChange={(showNextTask) => set({ showNextTask })} />
           ) : null}
-          {!['clock', 'battery', 'counter', 'quote', 'tasks'].includes(cfg.type) ? (
+          {!['clock', 'battery', 'counter', 'quote', 'tasks', 'comic'].includes(cfg.type) ? (
             <p className="studio-note">خصائص هذا النوع تُضبط من داخل التطبيق بعد التثبيت.</p>
           ) : null}
         </div>
@@ -676,9 +959,9 @@ function App() {
               اصنع <span className="grad-text">ودجت شاشتك الرئيسية</span> على ذوقك — وأخيرًا مجانًا
             </h1>
             <p className="hero-sub reveal">
-              تطبيق أندرويد عربي يمنحك ما تدفعه عنه التطبيقات المدفوعة: تدرّجات لونية، ٧ خطوط،
+              تطبيق أندرويد عربي يمنحك ما تدفعه عنه التطبيقات المدفوعة: تدرّجات لونية، ٢١ خطًا عربيًا وإنجليزيًا،
               شفافية وزوايا وحجم نص حر، معاينة حية، أزرار تعمل داخل الودجت، نسخ احتياطي —
-              وكل ذلك في ملف APK أصلي بحجم <b>{AR_NUM(APK_SIZE_KB)} كيلوبايت فقط</b>.
+              وكل ذلك في ملف APK أصلي بحجم <b>{AR_NUM(APK_SIZE_KB)} كيلوبايت فقط لـ٢١ خطًا و٩ أنواع ودجت</b>.
             </p>
             <div className="hero-cta reveal">
               <a className="btn btn-primary btn-lg" href={APK_PATH} download>⬇ حمّل النسخة {APK_VERSION}</a>
@@ -718,7 +1001,7 @@ function App() {
       {/* أرقام */}
       <section className="stats">
         <div className="container stats-grid">
-          <div className="stat reveal"><b>٨</b><span>أنواع ودجت</span></div>
+          <div className="stat reveal"><b>٩</b><span>أنواع ودجت</span></div>
           <div className="stat reveal"><b>٧</b><span>خطوط × أحجام حرة</span></div>
           <div className="stat reveal"><b>{AR_NUM(APK_SIZE_KB)}KB</b><span>حجم التطبيق كاملًا</span></div>
           <div className="stat reveal"><b>٠ج</b><span>سعر — للأبد</span></div>
@@ -745,7 +1028,7 @@ function App() {
       {/* الأنواع */}
       <section id="types" className="section section-alt">
         <div className="container">
-          <h2 className="section-title reveal">٨ أنواع ودجت جاهزة للتخصيص</h2>
+          <h2 className="section-title reveal">٩ أنواع ودجت جاهزة للتخصيص</h2>
           <p className="section-sub reveal">ثبّت أي عدد تريده منها وبأي أحجام — كل ودجت بتصميم مختلف تمامًا.</p>
           <div className="type-grid">
             {TYPES.map((t) => (

@@ -11,15 +11,15 @@ SDK="${ANDROID_SDK:-/home/user/android-sdk}"
 BT="$SDK/build-tools/34.0.0"
 PLATFORM="$SDK/platforms/android-34/android.jar"
 OUT="${1:-dist}"
-VERSION_NAME="1.0.0"
-VERSION_CODE=1
+VERSION_NAME="1.1.0"
+VERSION_CODE=2
 KEYSTORE="keystore.kws"
 KS_PASS="${KS_PASS:-kawkap-widgets-2026}"
 
 export PATH="$JAVA_HOME/bin:$PATH"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
-mkdir -p "$OUT" "$WORK/gen" "$WORK/classes" "$WORK/dex"
+mkdir -p "$OUT" "$WORK/gen" "$WORK/classes" "$WORK/dex" "$WORK/stub"
 
 echo "==> 1/7 aapt2 compile"
 "$BT/aapt2" compile --dir res -o "$WORK/res.zip"
@@ -40,6 +40,10 @@ echo "==> 2/7 aapt2 link"
 echo "==> 3/7 javac"
 javac --release 11 -encoding UTF-8 \
   -classpath "$PLATFORM" \
+  -d "$WORK/stub" \
+  $(find stubs -name '*.java')
+javac --release 11 -encoding UTF-8 \
+  -classpath "$PLATFORM:$WORK/stub" \
   -d "$WORK/classes" \
   $(find src -name '*.java') \
   "$WORK/gen/com/kawkap/widgets/R.java"
