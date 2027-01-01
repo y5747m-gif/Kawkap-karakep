@@ -254,6 +254,59 @@ public class MainActivity extends Activity {
         return r;
     }
 
+    /** مُنتقي الخطوط: خط النظام + ١١ خطًا عربيًا + ٩ خطوط إنجليزية، كل زر يُعرض بخطه. */
+    private LinearLayout fontGroups(WidgetConfig cfg) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.addView(fontGroup("خط النظام الافتراضي", 0, 0, cfg));
+        box.addView(fontGroup("خطوط عربية ✦ اختر خط النص العربي", WidgetRenderer.FONT_AR_FROM,
+                WidgetRenderer.FONT_AR_TO, cfg));
+        box.addView(fontGroup("English fonts ✦ اختر خط النص الإنجليزي", WidgetRenderer.FONT_EN_FROM,
+                WidgetRenderer.FONT_EN_TO, cfg));
+        return box;
+    }
+
+    private LinearLayout fontGroup(String title, int from, int to, WidgetConfig cfg) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.VERTICAL);
+        r.setPadding(0, dp(8), 0, dp(8));
+        TextView l = new TextView(this);
+        l.setText(title);
+        l.setTextSize(14);
+        l.setTextColor(cText);
+        r.addView(l);
+
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout chips = new LinearLayout(this);
+        chips.setOrientation(LinearLayout.HORIZONTAL);
+        chips.setPadding(0, dp(6), 0, 0);
+        for (int i = from; i <= to; i++) {
+            final int idx = i;
+            boolean on = cfg.fontIndex == idx;
+            TextView chip = new TextView(this);
+            chip.setText(WidgetRenderer.FONT_NAMES[idx]);
+            chip.setTextSize(idx == 0 ? 13 : 18);
+            android.graphics.Typeface tf = Fonts.typeface(this, WidgetRenderer.FONT_KEYS[idx]);
+            if (tf != null) chip.setTypeface(tf);
+            chip.setTextColor(on ? Color.WHITE : cText);
+            chip.setBackground(rounded(on ? cBrand : cCard, 18, cOutline, 1));
+            chip.setPadding(dp(16), dp(10), dp(16), dp(10));
+            chip.setOnClickListener(v -> {
+                cfg.fontIndex = idx;
+                changed();
+                buildEditorControls();
+            });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.rightMargin = dp(8);
+            chips.addView(chip, p);
+        }
+        hs.addView(chips);
+        r.addView(hs);
+        return r;
+    }
+
     private LinearLayout chipRow(String title, String[] labels, int selected, CbInt cb) {
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.VERTICAL);
@@ -743,7 +796,8 @@ public class MainActivity extends Activity {
 
         // أنماط جاهزة
         editorSections.addView(sectionTitle("أنماط جاهزة — بلمسة واحدة"));
-        String[] presetNames = {"كريستال", "زمردي", "ليلي", "ورقي", "غروب", "بنفسجي", "بحري", "ذهبي", "فحمي"};
+        String[] presetNames = {"كريستال", "زمردي", "ليلي", "ورقي", "غروب", "بنفسجي",
+                "بحري", "ذهبي", "فحمي", "نيون", "كومكس", "ملكي", "سايبر"};
         editorSections.addView(chipRow(null, presetNames, -1, idx -> {
             applyPreset(idx);
         }));
@@ -801,10 +855,7 @@ public class MainActivity extends Activity {
             cfg.textSizePct = v;
             changed();
         }));
-        editorSections.addView(chipRow("الخط", WidgetRenderer.FONT_NAMES, cfg.fontIndex, idx -> {
-            cfg.fontIndex = idx;
-            changed();
-        }));
+        editorSections.addView(fontGroups(cfg));
         editorSections.addView(switchRow("خط عريض", cfg.bold, v -> {
             cfg.bold = v;
             changed();
@@ -818,6 +869,12 @@ public class MainActivity extends Activity {
         editorSections.addView(sectionTitle("محتوى الودجت"));
         switch (currentType) {
             case CLOCK: {
+                editorSections.addView(chipRow("شكل الساعة ✦ أشكال خرافية",
+                        WidgetRenderer.CLOCK_STYLES, cfg.clockStyle, idx -> {
+                            cfg.clockStyle = idx;
+                            changed();
+                            buildEditorControls();
+                        }));
                 editorSections.addView(switchRow("إظهار الثواني", cfg.showSeconds, v -> {
                     cfg.showSeconds = v;
                     changed();
@@ -843,6 +900,12 @@ public class MainActivity extends Activity {
                 break;
             }
             case BATTERY: {
+                editorSections.addView(chipRow("شكل البطارية ✦ أشكال احترافية",
+                        WidgetRenderer.BATTERY_STYLES, cfg.batteryStyle, idx -> {
+                            cfg.batteryStyle = idx;
+                            changed();
+                            buildEditorControls();
+                        }));
                 editorSections.addView(switchRow("إظهار أيقونة البطارية", cfg.showBatteryIcon, v -> {
                     cfg.showBatteryIcon = v;
                     changed();
@@ -920,6 +983,17 @@ public class MainActivity extends Activity {
                 }));
                 editorSections.addView(switchRow("إظهار اسم المجموعة", cfg.showQuoteAuthor, v -> {
                     cfg.showQuoteAuthor = v;
+                    changed();
+                }));
+                break;
+            }
+            case COMIC: {
+                editorSections.addView(chipRow("شارة الكومكس", WidgetRenderer.COMIC_BADGES, cfg.comicBadge, idx -> {
+                    cfg.comicBadge = idx;
+                    changed();
+                }));
+                editorSections.addView(labelEditor("نص الفقاعة", cfg.comicText, s -> {
+                    cfg.comicText = s;
                     changed();
                 }));
                 break;
@@ -1055,13 +1129,54 @@ public class MainActivity extends Activity {
                 cfg.textColor = "#FFF1DB";
                 cfg.bgOpacity = 64;
                 break;
-            default: // فحمي
+            case 8: // فحمي
                 cfg.bgMode = 0;
                 cfg.bgColor = "#1B2630";
                 cfg.textColor = "#E6F4EF";
                 cfg.bgOpacity = 66;
+                break;
+            case 9: // نيون — ساعة متوهّجة
+                cfg.bgMode = 1;
+                cfg.bgGradA = "#06121F";
+                cfg.bgGradB = "#0E7490";
+                cfg.textColor = "#E6FEFF";
+                cfg.bgOpacity = 62;
+                cfg.clockStyle = 1;
+                cfg.fontIndex = 15; // Orbitron
+                break;
+            case 10: // كومكس — ألوان بوب آرت
+                cfg.bgMode = 1;
+                cfg.bgGradA = "#F59E0B";
+                cfg.bgGradB = "#EF4444";
+                cfg.textColor = "#FFFFFF";
+                cfg.bgOpacity = 90;
+                cfg.clockStyle = 5;
+                cfg.batteryStyle = 1;
+                cfg.fontIndex = 10; // لاله زار
+                cfg.bgRadius = 20;
+                break;
+            case 11: // ملكي — ساعة تناظرية ذهبية
+                cfg.bgMode = 1;
+                cfg.bgGradA = "#2A1B0F";
+                cfg.bgGradB = "#B98B4E";
+                cfg.textColor = "#FFF3DA";
+                cfg.bgOpacity = 70;
+                cfg.clockStyle = 4;
+                cfg.batteryStyle = 4;
+                cfg.fontIndex = 4; // أميري
+                break;
+            default: // سايبر — حلقة مضيئة
+                cfg.bgMode = 1;
+                cfg.bgGradA = "#11123A";
+                cfg.bgGradB = "#7C3AED";
+                cfg.textColor = "#EDE9FE";
+                cfg.bgOpacity = 66;
+                cfg.clockStyle = 2;
+                cfg.batteryStyle = 2;
+                cfg.fontIndex = 19; // JetBrains Mono
         }
         changed();
+        buildEditorControls();
     }
 
     // ================= التثبيت على الشاشة الرئيسية =================
