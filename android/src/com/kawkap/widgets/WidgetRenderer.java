@@ -11,6 +11,7 @@ import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Bundle;
@@ -51,47 +52,157 @@ public final class WidgetRenderer {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, ctx.getResources().getDisplayMetrics()));
     }
 
-    // ---------- الخلفية المرسومة ----------
+    private static float dpf(Context ctx, float dp) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, ctx.getResources().getDisplayMetrics());
+    }
 
+    // ---------- الخلفية الزجاجية المرسومة ----------
+
+    /** يمزج لونًا مع الأبيض لمنح الزجاج المصنّفر ملمسًا ناعمًا غير حاد. */
+    private static int soften(int color, float amount) {
+        int r = Color.red(color);
+        int g = Color.green(color);
+        int b = Color.blue(color);
+        return Color.rgb(
+                Math.round(r + (255 - r) * amount),
+                Math.round(g + (255 - g) * amount),
+                Math.round(b + (255 - b) * amount));
+    }
+
+    private static Path rounded(float l, float t, float r, float b, float radius) {
+        Path p = new Path();
+        p.addRoundRect(new RectF(l, t, r, b), radius, radius, Path.Direction.CW);
+        return p;
+    }
+
+    /** يضبط شفافية لون الإضاءة بنسبة شفافية اللوح حتى لا يطغى اللمعان عند الشفافية المنخفضة. */
+    private static int scaledAlpha(int argb, float factor) {
+        int a = Math.max(0, Math.min(255, Math.round(Color.alpha(argb) * factor)));
+        return Color.argb(a, Color.red(argb), Color.green(argb), Color.blue(argb));
+    }
+
+    /**
+     * يرسم لوح زجاجيًا احترافيًا: ظل ناعم عائم، تدرّج شفاف، طبقة صنفرة،
+     * لمعة ضوئية قطريّة، حافة مضيئة (Specular Rim) وخط ضوء علوي رفيع.
+     * يعمل على أندرويد ٦ فأحدث دون أي مكتبات أو صلاحيات.
+     */
     public static Bitmap buildBackground(Context ctx, int wDp, int hDp, WidgetConfig c) {
         int density = (int) ctx.getResources().getDisplayMetrics().density;
         int w = Math.max(dp(ctx, 40), Math.min(dp(ctx, 320), Math.max(2, wDp) * density));
         int h = Math.max(dp(ctx, 30), Math.min(dp(ctx, 320), Math.max(2, hDp) * density));
         Bitmap bm = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bm);
+
+        boolean glass = c.glass;
+        // هامش شفاف صغير حول اللوح الزجاجي ليظهر الظل الناعم وكأن الودجت تطفو فوق الخلفية
+        float inset = glass ? dp(ctx, 3) : 0f;
         float radius = dp(ctx, Math.max(0, Math.min(40, c.bgRadius)));
-        Path path = new Path();
-        path.addRoundRect(new RectF(0, 0, w, h), radius, radius, Path.Direction.CW);
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setAlpha(Math.max(0, Math.min(255, c.bgOpacity * 255 / 100)));
+        float l = inset, t = inset, r = w - inset, b = h - inset;
+        if (r <= l + 2 || b <= t + 2) {
+            l = 0; t = 0; r = w; b = h;
+        }
+        radius = Math.min(radius, Math.min(r - l, b - t) / 2f);
+        Path path = rounded(l, t, r, b, radius);
+        int baseAlpha = Math.max(0, Math.min(255, c.bgOpacity * 255 / 100));
+
+        if (glass) {
+            // ١) ظل ناعم متدرّج أسفل اللوح (طبقات خفيفة بدل setShadowLayer لضمان التوافق)
+            float step = dpf(ctx, 1.3f);
+            float drop = dpf(ctx, 2.2f);
+            for (int i = 4; i >= 1; i--) {
+                float spread = step * i;
+                Path sp = rounded(l - spread, t - spread + drop, r + spread, b + spread + drop,
+                        radius + spread);
+                Paint sh = new Paint(Paint.ANTI_ALIAS_FLAG);
+                sh.setColor(Color.argb(9 * (5 - i), 0, 0, 0));
+                canvas.drawPath(sp, sh);
+            }
+        }
+
+        // ٢) التعبئة الأساسية: لون واحد أو تدرّج بزاوية مختارة
+        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fill.setAlpha(baseAlpha);
         if (c.bgMode == 1) {
             int a = parseColor(c.bgGradA, 0xFF087F5B);
-            int b = parseColor(c.bgGradB, 0xFF12B886);
-            float x0 = 0, y0 = 0, x1 = 0, y1 = h;
+            int b2 = parseColor(c.bgGradB, 0xFF12B886);
+            if (glass) {
+                a = soften(a, 0.12f);
+                b2 = soften(b2, 0.12f);
+            }
+            float x0 = l, y0 = t, x1 = l, y1 = b;
             switch (Math.max(0, Math.min(3, c.gradAngle))) {
                 case 1:
-                    x1 = w;
-                    y1 = 0;
+                    x1 = r;
+                    y1 = t;
                     break;
                 case 2:
-                    x1 = w;
-                    y1 = h;
+                    x1 = r;
+                    y1 = b;
                     break;
                 case 3:
-                    x0 = w;
-                    y0 = h;
-                    x1 = 0;
-                    y1 = 0;
+                    x0 = r;
+                    y0 = b;
+                    x1 = l;
+                    y1 = t;
                     break;
                 default:
-                    x1 = 0;
-                    y1 = h;
+                    x1 = l;
+                    y1 = b;
             }
-            paint.setShader(new LinearGradient(x0, y0, x1, y1, a, b, Shader.TileMode.CLAMP));
+            fill.setShader(new LinearGradient(x0, y0, x1, y1, a, b2, Shader.TileMode.CLAMP));
         } else {
-            paint.setColor(parseColor(c.bgColor, 0xFF087F5B));
+            int solid = parseColor(c.bgColor, 0xFF087F5B);
+            fill.setColor(glass ? soften(solid, 0.10f) : solid);
         }
-        canvas.drawPath(path, paint);
+        canvas.drawPath(path, fill);
+
+        if (glass) {
+            float strength = baseAlpha / 255f;
+            float glowStrength = 0.35f + 0.65f * strength;
+
+            // ٣) طبقة الصنفرة (Frost Veil) تخفّف التشبّع وتمنح ملمس الزجاج المبلّل
+            Paint frost = new Paint(Paint.ANTI_ALIAS_FLAG);
+            frost.setColor(Color.argb(Math.round(15 * strength), 255, 255, 255));
+            canvas.drawPath(path, frost);
+
+            // ٤) لمعة ضوئية قطريّة من أعلى اليسار إلى أسفل اليمين
+            Paint sheen = new Paint(Paint.ANTI_ALIAS_FLAG);
+            sheen.setShader(new LinearGradient(l, t, r, b,
+                    new int[]{scaledAlpha(0x38FFFFFF, strength), scaledAlpha(0x0CFFFFFF, strength),
+                            0x00000000, scaledAlpha(0x10000000, strength)},
+                    new float[]{0f, 0.30f, 0.58f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawPath(path, sheen);
+
+            // ٥) توهّج ناعم عند الحافة العلوية يوحي بانعكاس الضوء
+            float glowRadius = Math.max(r - l, b - t) * 0.85f;
+            Paint bloom = new Paint(Paint.ANTI_ALIAS_FLAG);
+            bloom.setShader(new RadialGradient(l + (r - l) * 0.22f, t, glowRadius,
+                    scaledAlpha(0x26FFFFFF, strength), 0x00FFFFFF, Shader.TileMode.CLAMP));
+            canvas.drawPath(path, bloom);
+
+            // ٦) الإطار المضيء (Specular Rim) بسمك ١.٢dp يتلاشى تدريجيًا
+            float rim = dpf(ctx, 1.3f);
+            Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            rimPaint.setStyle(Paint.Style.STROKE);
+            rimPaint.setStrokeWidth(rim);
+            rimPaint.setShader(new LinearGradient(l, t, r, b,
+                    new int[]{scaledAlpha(0xB0FFFFFF, glowStrength),
+                            scaledAlpha(0x40FFFFFF, glowStrength),
+                            scaledAlpha(0x18FFFFFF, glowStrength)},
+                    new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawPath(path, rimPaint);
+
+            // ٧) خط ضوء رفيع جدًا على الحافة العلوية لعمق إضافي
+            Paint topGlint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            topGlint.setStrokeCap(Paint.Cap.ROUND);
+            topGlint.setStrokeWidth(dpf(ctx, 1f));
+            topGlint.setColor(scaledAlpha(0x66FFFFFF, glowStrength));
+            float glintL = l + radius * 0.75f;
+            float glintR = r - radius * 0.75f;
+            if (glintR > glintL) {
+                canvas.drawLine(glintL, t + rim * 0.5f, glintR, t + rim * 0.5f, topGlint);
+            }
+        }
         return bm;
     }
 
@@ -109,8 +220,9 @@ public final class WidgetRenderer {
         } catch (Exception ignored) {
         }
 
-        // الحشوة والمحاذاة
-        int pad = dp(ctx, Math.max(4, Math.min(24, c.contentPad)));
+        // الحشوة والمحاذاة (مع مراعاة هامش اللوح الزجاجي وإطاره المضيء)
+        int pad = dp(ctx, Math.max(4, Math.min(24, c.contentPad)))
+                + (c.glass ? dp(ctx, 5) : 0);
         rv.setViewPadding(R.id.widget_content, pad, pad, pad, pad);
         int gravity = (c.align == 1)
                 ? (Gravity.START | Gravity.CENTER_VERTICAL)
@@ -223,6 +335,7 @@ public final class WidgetRenderer {
                 if (firstOpen != null && c.showNextTask) next = firstOpen;
                 else if (firstOpen != null) next = "لديك " + (total - done) + " مهام متبقية";
                 else next = "أنجزت كل مهامك! 🎉";
+                mainText = next;
                 textBaseSize = 16;
                 rv.setTextViewText(R.id.tasks_count, done + " من " + total + " منجزة");
                 rv.setProgressBar(R.id.tasks_bar, Math.max(1, total), total == 0 ? 0 : done, false);

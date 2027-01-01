@@ -146,6 +146,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_marginTop="4dp"
                 android:fontFamily="sans-serif-medium"
                 android:textSize="12sp"
                 android:textColor="#B3FFFFFF"
@@ -160,6 +161,7 @@
             <ProgressBar
                 android:id="@+id/battery_bar"
                 style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                android:progressDrawable="@drawable/progress_glass"
                 android:layout_width="120dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
