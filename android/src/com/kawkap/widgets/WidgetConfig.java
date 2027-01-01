@@ -22,6 +22,7 @@ public class WidgetConfig {
     public int bgOpacity = 100;       // 20..100
     public int bgRadius = 22;         // 0..40 dp
     public int contentPad = 12;       // 4..24 dp
+    public boolean glass = true;      // تأثير الزجاج المصنفر (إطار مضيء + لمعة + ظل ناعم)
 
     // النصوص
     public String textColor = "#FFFFFF";
@@ -63,45 +64,53 @@ public class WidgetConfig {
     public static WidgetConfig draftFor(String type) {
         WidgetConfig c = new WidgetConfig();
         c.type = type;
+        c.bgRadius = 26;
+        c.contentPad = 14;
         switch (type) {
             case "clock":
                 c.name = "ساعتي";
                 c.bgMode = 1; c.bgGradA = "#0B2447"; c.bgGradB = "#19376D";
+                c.bgOpacity = 62;
                 break;
             case "date":
                 c.name = "التاريخ";
                 c.bgMode = 1; c.bgGradA = "#3F2E3E"; c.bgGradB = "#6B4F6B";
+                c.bgOpacity = 60;
                 break;
             case "battery":
                 c.name = "البطارية";
-                c.bgColor = "#1E3A31";
+                c.bgColor = "#12463A";
+                c.bgOpacity = 60;
                 break;
             case "note":
                 c.name = "ملاحظة سريعة";
                 c.bgColor = "#FFF7D6";
-                c.textColor = "#5C4700";
-                c.bgOpacity = 96;
+                c.textColor = "#463300";
+                c.bgOpacity = 72;
                 break;
             case "counter":
                 c.name = "عدّادي";
-                c.bgMode = 1; c.bgGradA = "#7A1FA2"; c.bgGradB = "#B843D6";
+                c.bgMode = 1; c.bgGradA = "#5B1A82"; c.bgGradB = "#9D38C4";
+                c.bgOpacity = 62;
                 c.counterLabel = "كوب الماء";
                 c.counterGoal = 8;
                 break;
             case "countdown":
                 c.name = "العد التنازلي";
-                c.bgMode = 1; c.bgGradA = "#8E2D2D"; c.bgGradB = "#D64B3F";
+                c.bgMode = 1; c.bgGradA = "#7B2424"; c.bgGradB = "#C44A3C";
+                c.bgOpacity = 62;
                 c.countdownTitle = "عيد ميلادي";
                 c.targetMillis = System.currentTimeMillis() + 7L * 24 * 60 * 60 * 1000;
                 break;
             case "tasks":
                 c.name = "مهام اليوم";
                 c.bgMode = 1; c.bgGradA = "#0A6E5C"; c.bgGradB = "#12B886";
+                c.bgOpacity = 60;
                 break;
             case "quote":
                 c.name = "اقتباس اليوم";
                 c.bgMode = 1; c.bgGradA = "#1F2937"; c.bgGradB = "#3B556E";
-                c.bgOpacity = 92;
+                c.bgOpacity = 62;
                 break;
         }
         return c;
@@ -131,6 +140,7 @@ public class WidgetConfig {
             o.put("bgOpacity", bgOpacity);
             o.put("bgRadius", bgRadius);
             o.put("contentPad", contentPad);
+            o.put("glass", glass);
             o.put("textColor", textColor);
             o.put("textSizePct", textSizePct);
             o.put("fontIndex", fontIndex);
@@ -177,6 +187,7 @@ public class WidgetConfig {
             c.bgOpacity = o.optInt("bgOpacity", 100);
             c.bgRadius = o.optInt("bgRadius", 22);
             c.contentPad = o.optInt("contentPad", 12);
+            c.glass = o.optBoolean("glass", true);
             c.textColor = o.optString("textColor", "#FFFFFF");
             c.textSizePct = o.optInt("textSizePct", 100);
             c.fontIndex = o.optInt("fontIndex", 0);

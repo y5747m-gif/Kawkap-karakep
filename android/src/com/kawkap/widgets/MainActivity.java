@@ -743,7 +743,7 @@ public class MainActivity extends Activity {
 
         // أنماط جاهزة
         editorSections.addView(sectionTitle("أنماط جاهزة — بلمسة واحدة"));
-        String[] presetNames = {"زمردي", "ليلي", "ورقي", "غروب", "بنفسجي", "بحري", "ذهبي", "فحمي"};
+        String[] presetNames = {"كريستال", "زمردي", "ليلي", "ورقي", "غروب", "بنفسجي", "بحري", "ذهبي", "فحمي"};
         editorSections.addView(chipRow(null, presetNames, -1, idx -> {
             applyPreset(idx);
         }));
@@ -778,6 +778,10 @@ public class MainActivity extends Activity {
                         changed();
                     }));
         }
+        editorSections.addView(switchRow("تأثير الزجاج (Glass)", cfg.glass, v -> {
+            cfg.glass = v;
+            changed();
+        }));
         editorSections.addView(seekRow("الشفافية ٪", 20, 100, cfg.bgOpacity, v -> {
             cfg.bgOpacity = v;
             changed();
@@ -992,60 +996,70 @@ public class MainActivity extends Activity {
     }
 
     private void applyPreset(int idx) {
+        cfg.glass = true;
+        cfg.bgRadius = 26;
+        cfg.contentPad = 14;
         switch (idx) {
-            case 0:
+            case 0: // كريستال — زجاج شفاف نقي
+                cfg.bgMode = 1;
+                cfg.bgGradA = "#F2F7FA";
+                cfg.bgGradB = "#C8DCE6";
+                cfg.textColor = "#16303C";
+                cfg.bgOpacity = 56;
+                break;
+            case 1: // زمردي
                 cfg.bgMode = 1;
                 cfg.bgGradA = "#087F5B";
                 cfg.bgGradB = "#12B886";
                 cfg.textColor = "#FFFFFF";
-                cfg.bgOpacity = 100;
+                cfg.bgOpacity = 58;
                 break;
-            case 1:
+            case 2: // ليلي
                 cfg.bgMode = 1;
                 cfg.bgGradA = "#0B2447";
                 cfg.bgGradB = "#19376D";
                 cfg.textColor = "#FFFFFF";
-                cfg.bgOpacity = 96;
+                cfg.bgOpacity = 64;
                 break;
-            case 2:
+            case 3: // ورقي
                 cfg.bgMode = 0;
-                cfg.bgColor = "#FFF7D6";
-                cfg.textColor = "#5C4700";
-                cfg.bgOpacity = 97;
+                cfg.bgColor = "#FFF3CF";
+                cfg.textColor = "#4A3600";
+                cfg.bgOpacity = 68;
                 break;
-            case 3:
+            case 4: // غروب
                 cfg.bgMode = 1;
-                cfg.bgGradA = "#E4572E";
-                cfg.bgGradB = "#F7B267";
+                cfg.bgGradA = "#C4452A";
+                cfg.bgGradB = "#F0A75E";
                 cfg.textColor = "#FFFFFF";
-                cfg.bgOpacity = 100;
+                cfg.bgOpacity = 60;
                 break;
-            case 4:
+            case 5: // بنفسجي
                 cfg.bgMode = 1;
-                cfg.bgGradA = "#7A1FA2";
+                cfg.bgGradA = "#64208C";
                 cfg.bgGradB = "#B843D6";
                 cfg.textColor = "#FFFFFF";
-                cfg.bgOpacity = 100;
+                cfg.bgOpacity = 60;
                 break;
-            case 5:
+            case 6: // بحري
                 cfg.bgMode = 1;
-                cfg.bgGradA = "#1B74C4";
+                cfg.bgGradA = "#155E9E";
                 cfg.bgGradB = "#19A7CE";
                 cfg.textColor = "#FFFFFF";
-                cfg.bgOpacity = 100;
+                cfg.bgOpacity = 60;
                 break;
-            case 6:
+            case 7: // ذهبي
                 cfg.bgMode = 1;
                 cfg.bgGradA = "#3F2E3E";
                 cfg.bgGradB = "#D4A373";
-                cfg.textColor = "#FFE9C7";
-                cfg.bgOpacity = 100;
+                cfg.textColor = "#FFF1DB";
+                cfg.bgOpacity = 64;
                 break;
-            default:
+            default: // فحمي
                 cfg.bgMode = 0;
-                cfg.bgColor = "#1F2937";
+                cfg.bgColor = "#1B2630";
                 cfg.textColor = "#E6F4EF";
-                cfg.bgOpacity = 98;
+                cfg.bgOpacity = 66;
         }
         changed();
     }

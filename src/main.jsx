@@ -8,8 +8,8 @@ import './styles.css';
 
 const APK_PATH = '/downloads/KawkapWidgets-v1.0.0.apk';
 const APK_VERSION = 'v1.0.0';
-const APK_SIZE_KB = 126;
-const APK_SHA256 = 'fcc4206461fab9b89b964c40b2927902388cf920052e8a34c313cca25ec0a640';
+const APK_SIZE_KB = 133;
+const APK_SHA256 = '633984cd35d32b3144006bb35f32597d45c950295afeef9aa2c48d0439627f8f';
 
 const TYPES = [
   { key: 'clock', emoji: '⏰', title: 'ساعة رقمية', desc: 'ساعة حيّة بخطوط وأنماط لا تنتهي، مع تاريخ أسفلها وثوانٍ اختيارية.' },
@@ -23,7 +23,7 @@ const TYPES = [
 ];
 
 const FEATURES = [
-  { emoji: '🎨', title: 'تخصيص بلا حدود', desc: 'لون واحد أو تدرّج لوني بأي زاويتين تختارهما، مع شفافية من ٢٠٪ إلى ١٠٠٪ وانحناء زوايا حتى ٤٠dp. أي لون بكود hex مباشرة.' },
+  { emoji: '🪟', title: 'زجاج احترافي وتخصيص بلا حدود', desc: 'ودجت زجاجية مصنّفة بحافة مضيئة ولمعة ضوئية وظل ناعم يطفو فوق خلفيتك — مع تدرّجات لونية، شفافية ٢٠–١٠٠٪، زوايا حتى ٤٠dp، وأي لون بكود hex.' },
   { emoji: '🔤', title: '٧ خطوط وأحجام حرة', desc: 'خطوط أندرويد النظام بأوزانها: عادي، خفيف، متوسط، مكثّف، رفيع، سيريف، أحادي المسافة — مع تكبير حتى ٢٠٠٪ وتصغير حتى ٦٠٪.' },
   { emoji: '👁️', title: 'معاينة حية فورية', desc: 'كل تغيير تراه في الاستوديو لحظيًا قبل التثبيت — تمامًا كما سيظهر على الشاشة الرئيسية.' },
   { emoji: '👆', title: 'أزرار داخل الودجت', desc: 'عدّادك يعمل من الشاشة الرئيسية بلا فتح التطبيق: زيادة، إنقاص، تصفير — بلمسة مباشرة.' },
@@ -35,14 +35,15 @@ const FEATURES = [
 ];
 
 const PRESETS = [
-  { key: 'emerald', name: 'زمردي', mode: 1, a: '#087F5B', b: '#12B886', text: '#FFFFFF', opacity: 100 },
-  { key: 'night', name: 'ليلي', mode: 1, a: '#0B2447', b: '#19376D', text: '#FFFFFF', opacity: 96 },
-  { key: 'paper', name: 'ورقي', mode: 0, bg: '#FFF7D6', text: '#5C4700', opacity: 97 },
-  { key: 'sunset', name: 'غروب', mode: 1, a: '#E4572E', b: '#F7B267', text: '#FFFFFF', opacity: 100 },
-  { key: 'purple', name: 'بنفسجي', mode: 1, a: '#7A1FA2', b: '#B843D6', text: '#FFFFFF', opacity: 100 },
-  { key: 'sea', name: 'بحري', mode: 1, a: '#1B74C4', b: '#19A7CE', text: '#FFFFFF', opacity: 100 },
-  { key: 'gold', name: 'ذهبي', mode: 1, a: '#3F2E3E', b: '#D4A373', text: '#FFE9C7', opacity: 100 },
-  { key: 'charcoal', name: 'فحمي', mode: 0, bg: '#1F2937', text: '#E6F4EF', opacity: 98 },
+  { key: 'crystal', name: 'كريستال', mode: 1, a: '#F2F7FA', b: '#C8DCE6', text: '#16303C', opacity: 56 },
+  { key: 'emerald', name: 'زمردي', mode: 1, a: '#087F5B', b: '#12B886', text: '#FFFFFF', opacity: 58 },
+  { key: 'night', name: 'ليلي', mode: 1, a: '#0B2447', b: '#19376D', text: '#FFFFFF', opacity: 64 },
+  { key: 'paper', name: 'ورقي', mode: 0, bg: '#FFF3CF', text: '#4A3600', opacity: 68 },
+  { key: 'sunset', name: 'غروب', mode: 1, a: '#C4452A', b: '#F0A75E', text: '#FFFFFF', opacity: 60 },
+  { key: 'purple', name: 'بنفسجي', mode: 1, a: '#64208C', b: '#B843D6', text: '#FFFFFF', opacity: 60 },
+  { key: 'sea', name: 'بحري', mode: 1, a: '#155E9E', b: '#19A7CE', text: '#FFFFFF', opacity: 60 },
+  { key: 'gold', name: 'ذهبي', mode: 1, a: '#3F2E3E', b: '#D4A373', text: '#FFF1DB', opacity: 64 },
+  { key: 'charcoal', name: 'فحمي', mode: 0, bg: '#1B2630', text: '#E6F4EF', opacity: 66 },
 ];
 
 const SWATCHES = [
@@ -92,6 +93,14 @@ function hexToRgba(hex, opacityPct) {
   return `rgba(${r}, ${g}, ${b}, ${Math.min(1, Math.max(0, opacityPct / 100))})`;
 }
 
+function softenHex(hex, amount) {
+  let h = hex.replace('#', '');
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  const num = parseInt(h, 16);
+  const mix = (c) => Math.round(c + (255 - c) * amount).toString(16).padStart(2, '0');
+  return `#${mix((num >> 16) & 255)}${mix((num >> 8) & 255)}${mix(num & 255)}`;
+}
+
 function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -127,11 +136,28 @@ function useBattery() {
 
 /* ---------------- الاستوديو التجريبي ---------------- */
 
+/** شريط تقدم زجاجي رفيع بتعبئة مضيئة */
+function GlassBar({ pct }) {
+  return (
+    <div className="glass-bar">
+      <div className="glass-bar-fill" style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+    </div>
+  );
+}
+
 function DemoWidget({ cfg, now, batteryLevel }) {
   const font = DEMO_FONTS[Math.min(cfg.fontIndex, DEMO_FONTS.length - 1)];
-  const bg = cfg.bgMode === 1
-    ? `linear-gradient(135deg, ${hexToRgba(cfg.bgGradA, cfg.bgOpacity)}, ${hexToRgba(cfg.bgGradB, cfg.bgOpacity)})`
-    : hexToRgba(cfg.bgColor, cfg.bgOpacity);
+  const glass = cfg.glass !== false;
+  const alpha = Math.min(100, Math.max(20, cfg.bgOpacity));
+  const colorA = glass ? softenHex(cfg.bgGradA, 0.12) : cfg.bgGradA;
+  const colorB = glass ? softenHex(cfg.bgGradB, 0.12) : cfg.bgGradB;
+  const solid = glass ? softenHex(cfg.bgColor, 0.10) : cfg.bgColor;
+  const fill = cfg.bgMode === 1
+    ? `linear-gradient(140deg, ${hexToRgba(colorA, alpha)}, ${hexToRgba(colorB, alpha)})`
+    : hexToRgba(solid, alpha);
+  const bg = glass
+    ? `radial-gradient(110% 85% at 18% -8%, rgba(255,255,255,.26), transparent 58%), ${fill}`
+    : fill;
   const align = cfg.align === 1 ? 'flex-start' : 'center';
 
   const base = {
@@ -140,7 +166,7 @@ function DemoWidget({ cfg, now, batteryLevel }) {
     color: cfg.textColor,
     fontFamily: font.css,
     fontWeight: font.weight,
-    padding: `${cfg.contentPad}px`,
+    padding: `${cfg.contentPad + (glass ? 3 : 0)}px`,
     textAlign: cfg.align === 1 ? 'right' : 'center',
     width: '100%',
     height: '100%',
@@ -148,9 +174,21 @@ function DemoWidget({ cfg, now, batteryLevel }) {
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: align,
-    gap: 6,
+    gap: 5,
     boxSizing: 'border-box',
-    textShadow: cfg.textColor.toLowerCase() === '#ffffff' ? '0 2px 6px rgba(0,0,0,.25)' : 'none',
+    position: 'relative',
+    overflow: 'hidden',
+    border: glass ? '1px solid rgba(255,255,255,.46)' : 'none',
+    boxShadow: glass
+      ? 'inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.12), 0 16px 36px rgba(0,0,0,.30), 0 3px 10px rgba(0,0,0,.16)'
+      : 'none',
+    backdropFilter: glass ? 'blur(22px) saturate(160%)' : 'none',
+    WebkitBackdropFilter: glass ? 'blur(22px) saturate(160%)' : 'none',
+    textShadow: cfg.textColor.toLowerCase() === '#ffffff'
+      ? '0 1px 10px rgba(0,0,0,.22)'
+      : '0 1px 0 rgba(255,255,255,.35)',
+    fontVariantNumeric: 'tabular-nums',
+    letterSpacing: '-0.01em',
   };
   const scale = cfg.textSizePct / 100;
 
@@ -194,9 +232,7 @@ function DemoWidget({ cfg, now, batteryLevel }) {
           <span style={{ fontSize: 32 * scale }}>{AR_NUM(pct)}٪</span>
           <span style={{ fontSize: 12 * scale, opacity: 0.85 }}>{cfg.batteryLabel}</span>
           {cfg.showBar ? (
-            <div style={{ width: '55%', height: 6, borderRadius: 3, background: 'rgba(255,255,255,.28)', overflow: 'hidden' }}>
-              <div style={{ width: `${pct}%`, height: '100%', background: 'currentColor', borderRadius: 3 }} />
-            </div>
+            <GlassBar pct={pct} />
           ) : null}
         </>
       );
@@ -219,9 +255,7 @@ function DemoWidget({ cfg, now, batteryLevel }) {
           {cfg.showGoal && goal > 0 ? (
             <>
               <span style={{ fontSize: 12 * scale, opacity: 0.85 }}>الهدف: {AR_NUM(goal)}</span>
-              <div style={{ width: '55%', height: 6, borderRadius: 3, background: 'rgba(255,255,255,.28)', overflow: 'hidden' }}>
-                <div style={{ width: `${Math.min(100, (cfg.counterValue / goal) * 100)}%`, height: '100%', background: 'currentColor', borderRadius: 3 }} />
-              </div>
+              <GlassBar pct={(cfg.counterValue / goal) * 100} />
             </>
           ) : null}
           <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
@@ -266,9 +300,7 @@ function DemoWidget({ cfg, now, batteryLevel }) {
           <span style={{ fontSize: 14 * scale, fontWeight: 800 }}>مهام اليوم</span>
           <span style={{ fontSize: 15 * scale }}>{next ? next.text : 'أنجزت كل مهامك! 🎉'}</span>
           <span style={{ fontSize: 11 * scale, opacity: 0.85 }}>{AR_NUM(done)} من {AR_NUM(DEMO_TASKS.length)} منجزة</span>
-          <div style={{ width: '55%', height: 6, borderRadius: 3, background: 'rgba(255,255,255,.28)', overflow: 'hidden' }}>
-            <div style={{ width: `${(done / DEMO_TASKS.length) * 100}%`, height: '100%', background: 'currentColor', borderRadius: 3 }} />
-          </div>
+          <GlassBar pct={(done / DEMO_TASKS.length) * 100} />
         </>
       );
       break;
@@ -288,7 +320,11 @@ function DemoWidget({ cfg, now, batteryLevel }) {
       body = null;
   }
 
-  return <div style={base}>{body}</div>;
+  return (
+    <div className={`demo-widget${glass ? ' demo-widget-glass' : ''}`} style={base}>
+      <div className="demo-widget-content">{body}</div>
+    </div>
+  );
 }
 
 const DEFAULT_DEMO = {
@@ -297,9 +333,10 @@ const DEFAULT_DEMO = {
   bgColor: '#087F5B',
   bgGradA: '#087F5B',
   bgGradB: '#12B886',
-  bgOpacity: 100,
-  bgRadius: 22,
-  contentPad: 12,
+  bgOpacity: 62,
+  bgRadius: 26,
+  contentPad: 14,
+  glass: true,
   textColor: '#FFFFFF',
   textSizePct: 100,
   fontIndex: 0,
@@ -380,8 +417,8 @@ function Studio() {
                 type="button"
                 className="chip"
                 onClick={() => set(p.mode === 1
-                  ? { bgMode: 1, bgGradA: p.a, bgGradB: p.b, textColor: p.text, bgOpacity: p.opacity }
-                  : { bgMode: 0, bgColor: p.bg, textColor: p.text, bgOpacity: p.opacity })}
+                  ? { bgMode: 1, bgGradA: p.a, bgGradB: p.b, textColor: p.text, bgOpacity: p.opacity, glass: true, bgRadius: 26, contentPad: 14 }
+                  : { bgMode: 0, bgColor: p.bg, textColor: p.text, bgOpacity: p.opacity, glass: true, bgRadius: 26, contentPad: 14 })}
               >
                 {p.name}
               </button>
@@ -419,6 +456,11 @@ function Studio() {
             <button type="button" className={`chip${cfg.align === 0 ? ' chip-on' : ''}`} onClick={() => set({ align: 0 })}>وسط</button>
             <button type="button" className={`chip${cfg.align === 1 ? ' chip-on' : ''}`} onClick={() => set({ align: 1 })}>بداية السطر</button>
           </div>
+        </div>
+
+        <div className="studio-row">
+          <label className="studio-label">المظهر الزجاجي</label>
+          <Toggle label="تأثير الزجاج (Glass) — حافة مضيئة وضباب ناعم" value={cfg.glass} onChange={(glass) => set({ glass })} />
         </div>
 
         <Slider label="الشفافية ٪" min={20} max={100} value={cfg.bgOpacity} onChange={(bgOpacity) => set({ bgOpacity })} />
@@ -629,7 +671,7 @@ function App() {
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <span className="hero-badge">🎁 مجاني بالكامل — بلا إعلانات ولا حسابات</span>
+            <span className="hero-badge">✦ ودجت زجاجية احترافية — مجاني بالكامل بلا إعلانات</span>
             <h1 className="reveal">
               اصنع <span className="grad-text">ودجت شاشتك الرئيسية</span> على ذوقك — وأخيرًا مجانًا
             </h1>
