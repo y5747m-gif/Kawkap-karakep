@@ -1,10 +1,7 @@
-node_modules/
-dist/
-.env
-.env.local
-.env.*
-!.env.example
-.vercel/
-.DS_Store
+# Android build outputs and local signing key (never commit)
+android/dist/
+android/keystore-local/
+android/build/
+*.idsig
 *.log
-coverage/
+.DS_Store

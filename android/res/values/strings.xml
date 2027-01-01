@@ -1,13 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ودجتس كوكب</string>
-    <string name="type_clock">ساعة رقمية</string>
-    <string name="type_date">التاريخ</string>
-    <string name="type_battery">البطارية</string>
-    <string name="type_note">ملاحظة</string>
-    <string name="type_counter">عدّاد</string>
-    <string name="type_countdown">عد تنازلي</string>
-    <string name="type_tasks">المهام</string>
-    <string name="type_quote">اقتباس اليوم</string>
-    <string name="type_comic">كومكس</string>
+    <string name="app_name">روح الروح</string>
 </resources>
